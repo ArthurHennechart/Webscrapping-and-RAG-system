@@ -43,7 +43,7 @@ L'objectif est de mettre en place un clone de ce dépôt Gitlab sur votre ordina
 Avant d'effectuer les étapes ci-dessous, commncer par créer et ajouter une clé SSH à votre compte Gitlab en suivant les instructions du fichier [`SSH.md`](SSH.md).
 
 1. Créez un **clône distant** sur Gitlab. Pour cela, cliquez sur le bouton "Fork" en haut de la page, à côté du bouton bleu "Clone".
-1. Ajoutez votre enseignant de TP en tant que "Reporter" de votre dépôt (menu "Members").
+1. Ajoutez votre enseignant de TP ('cheinkele@unistra.fr') en tant que "Reporter" de votre dépôt (menu "Members").
 1. Créez un **clône local** sur votre ordinateur du dépôt forké à la question précédente.
 1. Ajoutez le dépôt original comme remote de votre dépôt local. Appellez-le "prof".
 1. Si tout s'est bien passé, la commande `git remote` vous affiche :  
