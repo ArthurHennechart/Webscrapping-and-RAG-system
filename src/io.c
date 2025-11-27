@@ -18,15 +18,20 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
 
     if (!f)
         return NULL;
+
     size_t sz;
-    fseek(fp, 0L, SEEK_END);
-    sz = ftell(fp);
+    fseek(f, 0L, SEEK_END);
+    sz = ftell(f);
     fseek(f, 0L, SEEK_SET);
-    str=malloc(sz);
+
+    str=(char*)malloc((sz + 1)*sizeof(char));
+
     if (!str)
         return NULL;
-    fread(str, sz, sz, f);
 
+    fread(str, 1, 10, f);
+    str[sz] = '\0';
+    printf("len = %lu et strlen = %lu et contenu de str : %s\n ", sz, strlen(str), str);
     fclose(f);
 
     return str;
