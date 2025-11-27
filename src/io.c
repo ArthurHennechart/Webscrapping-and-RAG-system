@@ -8,18 +8,22 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
     {
         case ioModeWrite:
             f=fopen(src,"w");
+            break;
         case ioModeRead:
             f=fopen(src,"r");
+            break;
         case ioModeReadWrite:
-            f=fopen(src,"rw");
+            f=fopen(src,"r+");
+            break;
         case ioModeAppend:
             f=fopen(src,"a");
+            break;
     }
 
     if (!f)
         return NULL;
 
-    size_t sz;
+    int sz = 0;
     fseek(f, 0L, SEEK_END);
     sz = ftell(f);
     fseek(f, 0L, SEEK_SET);
@@ -27,11 +31,16 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
     str=(char*)malloc((sz + 1)*sizeof(char));
 
     if (!str)
+    {
+        fclose(f);
         return NULL;
+    }
+        
 
-    fread(str, 1, 10, f);
+    int r = fread(str, 1, sz, f);
+    //printf("%d\n", r);
     str[sz] = '\0';
-    printf("len = %lu et strlen = %lu et contenu de str : %s\n ", sz, strlen(str), str);
+    //printf("len = %d et strlen = %lu et contenu de str : %s\n ", sz, strlen(str), str);
     fclose(f);
 
     return str;
