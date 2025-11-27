@@ -1,0 +1,17 @@
+#ifndef IO_H
+#define IO_H
+
+#include <stdlib.h>
+#include <stdio.h>
+
+typedef enum ioModeFichier
+{   
+    ioModeWrite,
+    ioModeRead,
+    ioModeReadWrite,
+    ioModeAppend
+} ioModeFichier;
+
+char* ioOuvrirFicher(const char *src, ioModeFichier mode);
+
+#endif
