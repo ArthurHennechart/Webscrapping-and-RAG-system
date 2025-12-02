@@ -4,18 +4,19 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stddef.h>
+#include <string.h>
 
 #include "types.h"
 
 struct parserText
 {
     char* contenu;
-    unsigned int len;
+    size_t size;
 };
 
 struct parserBalise
 {
-    char* nom
+    char* nom;
     parserText contenu;
 };
 
@@ -24,6 +25,7 @@ struct parserTextList
     parserText* texts;
     size_t capacity;
     size_t size;
+    size_t totalTextSize;
 };
 
 struct parserBaliseList
@@ -36,7 +38,7 @@ struct parserBaliseList
 struct Parser
 {
     parserBaliseList baliseList;
-    parserTextList textList
+    parserTextList textList;
 };
 
 int parserCreate(Parser* p, const char* data);

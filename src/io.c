@@ -1,4 +1,5 @@
 #include "../include/io.h"
+#include "../include/parser.h"
 
 char* ioOuvrirFicher(const char *src, ioModeFichier mode)
 {
@@ -63,3 +64,31 @@ int ioEcrireFicher(const char *src, const char* contenu)
     return 1;
 }
 
+
+int ioEcrireParser(const char *src, Parser p)
+{
+    size_t sz = p.textList.totalTextSize;
+    size_t nb = p.textList.size;
+
+    char *buffer = (char*)malloc((sz+1+nb)*sizeof(char));
+
+    if (!buffer)
+        return 0;
+    buffer[sz]='\0';
+    
+    size_t cur_size = 0;
+
+    for (int i=0; i < nb; i++)
+    {
+        strncpy(buffer + cur_size, p.textList.texts[i].contenu, p.textList.texts[i].size);
+        cur_size += p.textList.texts[i].size;
+        if (buffer[cur_size-1] != '\n')
+        {
+            buffer[cur_size] = '\n';
+            cur_size += 1;
+        }
+    }
+    int r = ioEcrireFicher(src, buffer);
+    free(buffer);
+    return r;
+}
