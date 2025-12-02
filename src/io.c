@@ -45,3 +45,21 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
 
     return str;
 }
+
+int ioEcrireFicher(const char *src, const char* contenu)
+{
+    //0 en cas d'erreur, 1 sinon
+    FILE* f = fopen(src, "w");
+    if (!f)
+        return 0;
+
+    int len = strlen(contenu);
+    int w = fwrite(contenu, 1, len, f);
+    fclose(f);
+
+    if (w != len)
+        return 0;
+
+    return 1;
+}
+
