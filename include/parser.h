@@ -5,30 +5,43 @@
 #include <stdio.h>
 #include <stddef.h>
 
-#include "io.h"
+#include "types.h"
 
-typedef struct parserText
+struct parserText
 {
     char* contenu;
     unsigned int len;
-} parserText;
+};
 
-typedef struct parserBalise
+struct parserBalise
 {
     char* nom
     parserText contenu;
-} parserBalise;
+};
 
-typedef struct Parser
+struct parserTextList
+{
+    parserText* texts;
+    size_t capacity;
+    size_t size;
+};
+
+struct parserBaliseList
 {
     parserBalise* balises;
-    unsigned int balises_count;
+    size_t capacity;
+    size_t size;
+};
 
-    parserText* texts;
-    unsigned int textcount;
+struct Parser
+{
+    parserBaliseList baliseList;
+    parserTextList textList
+};
 
-} Parser;
+int parserCreate(Parser* p, const char* data);
 
-Parser parserCreate(const char* path);
+int parserFree(Parser* p);
+
 
 #endif
