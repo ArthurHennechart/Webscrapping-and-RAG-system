@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include "types.h"
 
 typedef enum ioModeFichier
 {   
@@ -14,5 +15,7 @@ typedef enum ioModeFichier
 } ioModeFichier;
 
 char* ioOuvrirFicher(const char *src, ioModeFichier mode);
+
+
 
 #endif
