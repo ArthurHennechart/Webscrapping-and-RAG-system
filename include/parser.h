@@ -19,7 +19,7 @@ struct ParserBalise
 {
     char* nom;
     ParserText contenu;
-    ParserBalise* sousBalise;
+    ParserBaliseList* sousBalises;
 };
 
 struct ParserTextList

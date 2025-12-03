@@ -27,7 +27,7 @@ typedef struct ParserBalisePile
    size_t size;
 } ParserBalisePile;
 
-int parserBalisePileInit(ParserBalisePile* p)
+int parserBalisePileCreate(ParserBalisePile* p)
 {
     if (!p)
         return 0;
@@ -92,6 +92,22 @@ bool parserBaliseIsVoid(const char* name)
     return false;
 }
 
+
+int parserTextListCreate(Parser* p)
+{
+    if (!p)
+        return 0;
+
+    p->textList.capacity = 20;
+    p->textList.size = 0;
+    p->textList.texts = (ParserText*)calloc(p->textList.capacity, sizeof(ParserText));
+
+    if (!p->textList.texts)
+        return 0;
+    
+    return 1;
+}
+
 int parserAddText(Parser* p, const char* contenu)
 {
     if (!p)
@@ -122,6 +138,22 @@ int parserAddText(Parser* p, const char* contenu)
 
     return 1;
 }
+
+int parserBaliseListCreate(Parser* p)
+{
+    if (!p)
+        return 0;
+
+    p->baliseList.capacity = 20;
+    p->baliseList.size = 0;
+    p->baliseList.balises = (ParserBalise*)calloc(p->baliseList.capacity, sizeof(ParserBalise));
+
+    if (!p->baliseList.balises)
+        return 0;
+    
+    return 1;
+}
+
 
 int parserAddBalise(Parser* p, const char* name, ParserText contenu)
 {
@@ -169,9 +201,15 @@ int parserCreate(Parser* p, const char* data)
 
     size_t textbuf_idx = 0;
     size_t balisebuf_idx = 0;
- 
+    
+    if (!parserBaliseListCreate(p))
+        return 0;
+
+    if (!parserTextListCreate(p))
+        return 0;
+
     ParserBalisePile balisepile;
-    if (!parserBalisePileInit(&balisepile))
+    if (!parserBalisePileCreate(&balisepile))
         return 0;
 
 
@@ -244,6 +282,7 @@ int parserCreate(Parser* p, const char* data)
                 printf("fermeture de la balise %s\n", balisebuf);
                 // on compare la balise ouverte actuellement avec la cloture pour voir si elle a bien ete fermee
                 i += 1;
+
                 for (size_t j = 0; j < balisebuf_idx && i < l && data[i] != '>'; j += 1, i += 1)
                 {
                     if (data[i] != balisebuf[j])
@@ -254,7 +293,7 @@ int parserCreate(Parser* p, const char* data)
                 }
 
                 // ici la balise est bien cloturee, donc on l'ajoute
-                printf("debug: ajout de balise avec texte : %s\n", balisebuf);
+                printf("ajout de balise avec texte : %s\n", balisebuf);
                 parserAddText(p, textbuf);
                 parserAddBalise(p, balisebuf, p->textList.texts[p->textList.size - 1]); 
             }
