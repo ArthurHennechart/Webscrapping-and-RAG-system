@@ -8,27 +8,27 @@
 
 #include "types.h"
 
-struct parserText
+struct ParserText
 {
     char* contenu;
     size_t size;
 };
 
-struct parserBalise
+struct ParserBalise
 {
     char* nom;
-    parserText contenu;
+    ParserText contenu;
 };
 
-struct parserTextList
+struct ParserTextList
 {
-    parserText* texts;
+    ParserText* texts;
     size_t capacity;
     size_t size;
     size_t totalTextSize;
 };
 
-struct parserBaliseList
+struct ParserBaliseList
 {
     parserBalise* balises;
     size_t capacity;
@@ -37,12 +37,11 @@ struct parserBaliseList
 
 struct Parser
 {
-    parserBaliseList baliseList;
-    parserTextList textList;
+    ParserBaliseList baliseList;
+    ParserTextList textList;
 };
 
 int parserCreate(Parser* p, const char* data);
-
 int parserFree(Parser* p);
 
 
