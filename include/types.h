@@ -2,11 +2,11 @@
 #define TYPES_H
 
 // Définitions pour le parser
-typedef struct parserText parserText;
-typedef struct parserBalise parserBalise;
+typedef struct ParserText ParserText;
+typedef struct ParserBalise ParserBalise;
 
-typedef struct parserTextList parserTextList;
-typedef struct parserBaliseList parserBaliseList;
+typedef struct ParserTextList ParserTextList;
+typedef struct ParserBaliseList ParserBaliseList;
 
 typedef struct Parser Parser;
 

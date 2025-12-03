@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stddef.h>
 #include <string.h>
+#include <stdbool.h>
 
 #include "types.h"
 
@@ -18,6 +19,7 @@ struct ParserBalise
 {
     char* nom;
     ParserText contenu;
+    ParserBalise* sousBalise;
 };
 
 struct ParserTextList
@@ -30,7 +32,7 @@ struct ParserTextList
 
 struct ParserBaliseList
 {
-    parserBalise* balises;
+    ParserBalise* balises;
     size_t capacity;
     size_t size;
 };
@@ -39,6 +41,7 @@ struct Parser
 {
     ParserBaliseList baliseList;
     ParserTextList textList;
+    size_t totalTextSize;
 };
 
 int parserCreate(Parser* p, const char* data);
