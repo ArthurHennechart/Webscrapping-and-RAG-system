@@ -24,7 +24,7 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
     if (!f)
         return NULL;
 
-    int sz = 0;
+    long sz = 0;
     fseek(f, 0L, SEEK_END);
     sz = ftell(f);
     fseek(f, 0L, SEEK_SET);
@@ -38,7 +38,7 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
     }
         
 
-    int r = fread(str, 1, sz, f);
+    size_t r = fread(str, 1, sz, f);
     //printf("%d\n", r);
     str[sz] = '\0';
     //printf("len = %d et strlen = %lu et contenu de str : %s\n ", sz, strlen(str), str);
@@ -54,8 +54,8 @@ int ioEcrireFicher(const char *src, const char* contenu)
     if (!f)
         return 0;
 
-    int len = strlen(contenu);
-    int w = fwrite(contenu, 1, len, f);
+    size_t len = strlen(contenu);
+    size_t w = fwrite(contenu, 1, len, f);
     fclose(f);
 
     if (w != len)
@@ -67,27 +67,31 @@ int ioEcrireFicher(const char *src, const char* contenu)
 
 int ioEcrireParser(const char *src, Parser p)
 {
+    if (!p.textList.texts)
+        return 0;
+
     size_t sz = p.textList.totalTextSize;
     size_t nb = p.textList.size;
 
-    char *buffer = (char*)malloc((sz+1+nb)*sizeof(char));
-
+    char *buffer = malloc(sz + 1 + nb);
     if (!buffer)
         return 0;
-    buffer[sz]='\0';
-    
+
     size_t cur_size = 0;
 
-    for (int i=0; i < nb; i++)
-    {
-        strncpy(buffer + cur_size, p.textList.texts[i].contenu, p.textList.texts[i].size);
+    for (size_t i = 0; i < nb; i++) {
+        if (!p.textList.texts[i].contenu) continue;
+
+        memcpy(buffer + cur_size, p.textList.texts[i].contenu, p.textList.texts[i].size);
         cur_size += p.textList.texts[i].size;
-        if (buffer[cur_size-1] != '\n')
-        {
+
+        if (buffer[cur_size - 1] != '\n') {
             buffer[cur_size] = '\n';
-            cur_size += 1;
+            cur_size++;
         }
     }
+    buffer[cur_size] = '\0';
+
     int r = ioEcrireFicher(src, buffer);
     free(buffer);
     return r;
