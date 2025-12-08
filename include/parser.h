@@ -37,11 +37,20 @@ struct ParserBaliseList
     size_t size;
 };
 
+typedef struct ParserData
+{
+    char* data;
+    size_t len;
+    size_t i;
+} ParserData;
+
 struct Parser
 {
     ParserBaliseList baliseList;
     ParserTextList textList;
     size_t totalTextSize;
+
+    ParserData data;
 };
 
 int parserCreate(Parser* p, const char* data);
