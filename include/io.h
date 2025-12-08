@@ -21,4 +21,7 @@ int ioEcrireFicher(const char *src, const char* contenu);
 
 int ioEcrireParser(const char *src, Parser p);
 
+int ioEcrireCSV(const char *src, Parser p);
+
+
 #endif
