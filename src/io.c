@@ -1,0 +1,148 @@
+#include "../include/io.h"
+#include "../include/parser.h"
+
+char* ioOuvrirFicher(const char *src, ioModeFichier mode)
+{
+    FILE* f=NULL;
+    char* str = NULL;
+    switch(mode)
+    {
+        case ioModeWrite:
+            f=fopen(src,"w");
+            break;
+        case ioModeRead:
+            f=fopen(src,"r");
+            break;
+        case ioModeReadWrite:
+            f=fopen(src,"r+");
+            break;
+        case ioModeAppend:
+            f=fopen(src,"a");
+            break;
+    }
+
+    if (!f)
+        return NULL;
+
+    long sz = 0;
+    fseek(f, 0L, SEEK_END);
+    sz = ftell(f);
+    fseek(f, 0L, SEEK_SET);
+
+    str=(char*)malloc((sz + 1)*sizeof(char));
+
+    if (!str)
+    {
+        fclose(f);
+        return NULL;
+    }
+        
+
+    size_t r = fread(str, 1, sz, f);
+    //printf("%d\n", r);
+    str[sz] = '\0';
+    //printf("len = %d et strlen = %lu et contenu de str : %s\n ", sz, strlen(str), str);
+    fclose(f);
+
+    return str;
+}
+
+int ioEcrireFicher(const char *src, const char* contenu)
+{
+    //0 en cas d'erreur, 1 sinon
+    FILE* f = fopen(src, "w");
+    if (!f)
+        return 0;
+
+    size_t len = strlen(contenu);
+    size_t w = fwrite(contenu, 1, len, f);
+    fclose(f);
+
+    if (w != len)
+        return 0;
+
+    return 1;
+}
+
+
+int ioEcrireParser(const char *src, Parser p)
+{
+    if (!p.textList.texts)
+        return 0;
+
+    size_t sz = p.textList.totalTextSize;
+    size_t nb = p.textList.size;
+
+    char *buffer = malloc(sz + 1 + nb);
+    if (!buffer)
+        return 0;
+
+    size_t cur_size = 0;
+
+    for (size_t i = 0; i < nb; i++) {
+        if (!p.textList.texts[i].contenu) continue;
+
+        memcpy(buffer + cur_size, p.textList.texts[i].contenu, p.textList.texts[i].size);
+        cur_size += p.textList.texts[i].size;
+
+        if (buffer[cur_size - 1] != '\n') {
+            buffer[cur_size] = '\n';
+            cur_size++;
+        }
+    }
+    buffer[cur_size] = '\0';
+
+    int r = ioEcrireFicher(src, buffer);
+    free(buffer);
+    return r;
+}
+
+int ioEcrireCSV(const char *src, Parser p)
+{
+    if (!src || !p.textList.texts)
+        return 0;
+    
+    FILE* f = fopen(src, "w");
+    if (!f)
+        return 0;
+    
+    size_t nb = p.textList.size;
+
+    for (size_t i=0; i<nb; i++)
+    {
+        const char *txt= p.textList.texts[i].contenu;
+        size_t sz= p.textList.texts[i].size;
+
+        if (!txt)
+        {
+            fprintf(f, "%zu,0,\n", i);
+            continue;
+        }
+        char *safe=malloc((sz + 1) * sizeof(char));
+        if (!safe)
+        {
+            fclose(f);
+            return 0;
+        }
+
+        for (size_t j=0; j<sz; j++)
+        {
+            if (txt[j]==';' || txt[j] == '\n')
+            {
+                safe[j]=',';
+            }
+            else
+            {
+                safe[j]=txt[j];
+            }
+        }
+        safe[sz]='\0';
+        
+        fprintf(f, "%zu,%zu,%s\n", i, sz, safe);
+        free(safe);
+    }
+    fclose(f);
+    return 1;
+}
+
+    
