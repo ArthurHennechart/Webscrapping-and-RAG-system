@@ -22,20 +22,23 @@ struct ParserBalise
     ParserBaliseList* sousBalises;
 };
 
-struct ParserTextList
-{
-    ParserText* texts;
-    size_t capacity;
-    size_t size;
-    size_t totalTextSize;
-};
+//struct ParserTextList
+//{
+//    ParserText* texts;
+//    size_t capacity;
+//    size_t size;
+//    size_t totalTextSize;
+//};
 
-struct ParserBaliseList
-{
-    ParserBalise* balises;
-    size_t capacity;
-    size_t size;
-};
+//struct ParserBaliseList
+//{
+//    ParserBalise* balises;
+//    size_t capacity;
+//    size_t size;
+//};
+
+LIST(ParserTextList, ParserText, size_t totalTextLen);
+LIST(ParserBaliseList, ParserBalise, );
 
 typedef struct ParserData
 {

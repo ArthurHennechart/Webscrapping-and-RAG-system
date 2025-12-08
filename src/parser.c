@@ -1,5 +1,8 @@
 #include "../include/parser.h"
 
+#define PARSER_END_REACHED 2
+#define PARSER_ERROR_INVALID_POINTER 0
+#define PARSER_SUCCESS 1
 
 const char voidbalises[14][20] = {
     "!DOCTYPE",
@@ -72,7 +75,7 @@ int parserBalisePileDepile(ParserBalisePile* p)
 int parserBalisePileFree(ParserBalisePile* p)
 {
     if (!p)
-        return 0;
+        return PARSER_ERROR_INVALID_POINTER;
 
     for (size_t i = 0; i < p->capacity; i += 1)
         free(p->names[i]);
@@ -90,108 +93,35 @@ bool parserBaliseIsVoid(const char* name)
             return true;
 
     return false;
+} 
+
+int parserEnded(Parser* p)
+{ 
+    if (!p)
+        return PARSER_ERROR_INVALID_POINTER;
+
+    if (p->data.i >= p->data.len)
+        return 1;
+    return 0;
 }
 
-
-int parserTextListCreate(Parser* p)
+int parserAdvance(Parser* p)
 {
     if (!p)
-        return 0;
+        return PARSER_ERROR_INVALID_POINTER;
 
-    p->textList.capacity = 20;
-    p->textList.size = 0;
-    p->textList.texts = (ParserText*)calloc(p->textList.capacity, sizeof(ParserText));
+    if (parserEnded(p))
+        return 2;
 
-    if (!p->textList.texts)
-        return 0;
-    
-    return 1;
+    p->data.i++;
+
+    return 1; 
 }
-
-int parserAddText(Parser* p, const char* contenu)
-{
-    if (!p)
-        return 0;
-
-    if (!contenu)
-        return 0;
-
-    ParserText txt = {0};
-
-    size_t l = strlen(contenu);
-    char* str = (char*)calloc(l + 1, sizeof(char));
-
-    if (!str)
-        return 0;
-    str[l] = '\0';
-
-    txt.contenu = str;
-    txt.size = l + 1;
-    
-     
-    if (p->textList.size >= p->textList.capacity)
-    {
-       p->textList.capacity *= 2;
-       p->textList.texts = (ParserText*)realloc(p->textList.texts, p->textList.capacity*sizeof(ParserText));
-    }
-    p->textList.texts[p->textList.size++] = txt;
-
-    return 1;
-}
-
-int parserBaliseListCreate(Parser* p)
-{
-    if (!p)
-        return 0;
-
-    p->baliseList.capacity = 20;
-    p->baliseList.size = 0;
-    p->baliseList.balises = (ParserBalise*)calloc(p->baliseList.capacity, sizeof(ParserBalise));
-
-    if (!p->baliseList.balises)
-        return 0;
-    
-    return 1;
-}
-
-
-int parserAddBalise(Parser* p, const char* name, ParserText contenu)
-{
-    if (!p)
-        return 0;
-
-    if (!name)
-        return 0;
-
-    ParserBalise balise = {0};
-
-    size_t l = strlen(name);
-    char* str = (char*)calloc(l + 1, sizeof(char));
-   
-    if (!str)
-        return 0;
-
-    str[l] = '\0';
-    strncpy(str, name, l);
-    
-    balise.nom = str;
- 
-    balise.nom = str;
-    balise.contenu = contenu;
-
-    if (p->baliseList.size >= p->baliseList.capacity)
-    {
-       p->baliseList.capacity *= 2;
-       p->baliseList.balises = (ParserBalise*)realloc(p->baliseList.balises, p->baliseList.capacity*sizeof(ParserBalise));
-    }
-    p->baliseList.balises[p->baliseList.size++] = balise;
-}
-
 
 int parserCreate(Parser* p, const char* data)
 {
     if (!data)
-        return 0;
+        return PARSER_ERROR_INVALID_POINTER;
     
     size_t l = strlen(data);
     size_t i = 0;
@@ -318,5 +248,5 @@ int parserCreate(Parser* p, const char* data)
     parserBalisePileFree(&balisepile);
     
     printf("Parser succes\n");
-    return 1;
+    return PARSER_SUCCESS;
 }
