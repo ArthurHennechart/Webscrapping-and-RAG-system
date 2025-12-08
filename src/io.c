@@ -96,3 +96,53 @@ int ioEcrireParser(const char *src, Parser p)
     free(buffer);
     return r;
 }
+
+int ioEcrireCSV(const char *src, Parser p)
+{
+    if (!src || !p.textList.texts)
+        return 0;
+    
+    FILE* f = fopen(src, "w");
+    if (!f)
+        return 0;
+    
+    size_t nb = p.textList.size;
+
+    for (size_t i=0; i<nb; i++)
+    {
+        const char *txt= p.textList.texts[i].contenu;
+        size_t sz= p.textList.texts[i].size;
+
+        if (!txt)
+        {
+            fprintf(f, "%zu,0,\n", i);
+            continue;
+        }
+        char *safe=malloc((sz + 1) * sizeof(char));
+        if (!safe)
+        {
+            fclose(f);
+            return 0;
+        }
+
+        for (size_t j=0; j<sz; j++)
+        {
+            if (txt[j]==';' || txt[j] == '\n')
+            {
+                safe[j]=',';
+            }
+            else
+            {
+                safe[j]=txt[j];
+            }
+        }
+        safe[sz]='\0';
+        
+        fprintf(f, "%zu,%zu,%s\n", i, sz, safe);
+        free(safe);
+    }
+    fclose(f);
+    return 1;
+}
+
+    
