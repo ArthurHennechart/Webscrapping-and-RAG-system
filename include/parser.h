@@ -9,6 +9,18 @@
 
 #include "types.h"
 
+#define PARSER_END_REACHED 2
+#define PARSER_END_NOT_REACHED 3
+
+#define PARSER_ERROR_INVALID_POINTER -1
+#define PARSER_ERROR_INVALID_ARGUMENT -2
+
+#define PARSER_ERROR_INVALID_FORMAT -3
+
+#define PARSER_SUCCESS 1
+#define PARSER_CONTINUE 0
+#define PARSER_FUNCTION_SUCCESS 0
+
 struct ParserText
 {
     char* contenu;
@@ -27,12 +39,15 @@ LIST(ParserBaliseList, ParserBalise, );
 
 typedef struct ParserData
 {
-    char* data;
+    const char* contenu;
     size_t len;
     size_t i;
 
     char textbuf[3000];
+    size_t textbuf_idx;
+
     char balisebuf[3000];
+    size_t balisebuf_idx;
 } ParserData;
 
 struct Parser

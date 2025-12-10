@@ -67,10 +67,10 @@ int ioEcrireFicher(const char *src, const char* contenu)
 
 int ioEcrireParser(const char *src, Parser p)
 {
-    if (!p.textList.texts)
+    if (!p.textList.contenu)
         return 0;
 
-    size_t sz = p.textList.totalTextSize;
+    size_t sz = p.textList.totalTextLen;
     size_t nb = p.textList.size;
 
     char *buffer = malloc(sz + 1 + nb);
@@ -80,10 +80,10 @@ int ioEcrireParser(const char *src, Parser p)
     size_t cur_size = 0;
 
     for (size_t i = 0; i < nb; i++) {
-        if (!p.textList.texts[i].contenu) continue;
+        if (!p.textList.contenu[i].contenu) continue;
 
-        memcpy(buffer + cur_size, p.textList.texts[i].contenu, p.textList.texts[i].size);
-        cur_size += p.textList.texts[i].size;
+        memcpy(buffer + cur_size, p.textList.contenu[i].contenu, p.textList.contenu[i].size);
+        cur_size += p.textList.contenu[i].size;
 
         if (buffer[cur_size - 1] != '\n') {
             buffer[cur_size] = '\n';
@@ -99,7 +99,7 @@ int ioEcrireParser(const char *src, Parser p)
 
 int ioEcrireCSV(const char *src, Parser p)
 {
-    if (!src || !p.textList.texts)
+    if (!src || !p.textList.contenu)
         return 0;
     
     FILE* f = fopen(src, "w");
@@ -110,8 +110,8 @@ int ioEcrireCSV(const char *src, Parser p)
 
     for (size_t i=0; i<nb; i++)
     {
-        const char *txt= p.textList.texts[i].contenu;
-        size_t sz= p.textList.texts[i].size;
+        const char *txt= p.textList.contenu[i].contenu;
+        size_t sz= p.textList.contenu[i].size;
 
         if (!txt)
         {
