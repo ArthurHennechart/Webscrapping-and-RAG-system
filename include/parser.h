@@ -21,6 +21,8 @@
 #define PARSER_CONTINUE 0
 #define PARSER_FUNCTION_SUCCESS 0
 
+typedef struct ParserBalisePile ParserBalisePile;
+
 struct ParserText
 {
     char* contenu;
@@ -36,6 +38,7 @@ struct ParserBalise
 
 LIST(ParserTextList, ParserText, size_t totalTextLen);
 LIST(ParserBaliseList, ParserBalise, );
+LIST(ParserBalisePile, ParserBalise, );
 
 typedef struct ParserData
 {
@@ -43,6 +46,8 @@ typedef struct ParserData
     size_t len;
     size_t i;
 
+    ParserBalisePile balisePile;
+    
     char textbuf[3000];
     size_t textbuf_idx;
 
@@ -54,6 +59,7 @@ struct Parser
 {
     ParserBaliseList baliseList;
     ParserTextList textList;
+
     size_t totalTextSize;
 
     ParserData data;

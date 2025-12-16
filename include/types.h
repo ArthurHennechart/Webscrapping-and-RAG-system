@@ -28,7 +28,7 @@
                 listname.capacity*=2;\
                 listname.contenu = (type*)realloc(listname.contenu, listname.capacity*sizeof(type));\
             }\
-            type e = listname.contenu[listname.size--]
+            type e = listname.contenu[--listname.size]
 
 
 // fonctions privees pour manipulation de listes

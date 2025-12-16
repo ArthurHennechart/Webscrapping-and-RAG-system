@@ -1,6 +1,6 @@
 #include "../include/parser.h"
 
-const char voidbalises[14][20] = {
+const char voidbalises[][30] = {
     "!DOCTYPE",
     "br",
     "hr",
@@ -85,6 +85,11 @@ int parserParseData(Parser *p)
     size_t i = 0;
     int r = PARSER_FUNCTION_SUCCESS;
     
+    char endbuf[100];
+    size_t endbuf_idx = 0;
+
+    ParserBalise balise = {};
+    ParserText text = {};
 
     while (parserLastChar(p) != '<')
         parserAdvance(p, 1);
@@ -109,25 +114,43 @@ int parserParseData(Parser *p)
         // lire le nom de la balise
         while (parserLastChar(p) != ' ' && parserLastChar(p) != '>')
         {
+            //printf("%c\n",parserLastChar(p));
             p->data.balisebuf[p->data.balisebuf_idx++] = parserLastChar(p);
             parserAdvance(p, 1);
         }
+        //putchar('\n');
         p->data.balisebuf[p->data.balisebuf_idx] = '\0';
-        
+       
+        // on fait un push de la nouvelle balise 
+        balise = (ParserBalise){strdup(p->data.balisebuf), (ParserText){0}};
+        LIST_PUSH(p->data.balisePile, balise, ParserBalise);
+
+        endbuf[endbuf_idx++] = '<';
+        endbuf[endbuf_idx++] = '/';
+        endbuf[endbuf_idx] = '\0';
+        strncat(endbuf, p->data.balisebuf, p->data.balisebuf_idx);
+        endbuf_idx += p->data.balisebuf_idx;
+        endbuf[endbuf_idx++] = '>';
+        endbuf[endbuf_idx] = '\0';
+        printf("fermeture = %s\n", endbuf);
+
         printf("balise : %s\n", p->data.balisebuf);
         if (parserLastChar(p) == ' ')
         {
+            printf("espace dans balise\n");
             while (parserLastChar(p) != '>')
             {
+                //putchar(parserLastChar(p));
                 // si on ouvre une nouvelle balise sans fermer la derniere
                 if (parserLastChar(p) == '<')
                 {
                     printf("balise non fermee!\n");
                     //parserBalisePileFree(&balisepile);
-                    return 0;
+                    return PARSER_ERROR_INVALID_FORMAT;
                 }
                 parserAdvance(p,1);
             }
+            //putchar('\n');
         }
     }
     
@@ -136,13 +159,34 @@ int parserParseData(Parser *p)
     // on cherche la balise fermante ou une sous-balise et on lit le contenu en mm temps s'il existe
     while (parserLastChar(p) != '<')
     {
-        //printf("en train de lire %c\n", data[i]);
+            
+        //printf("en train de lire %c\n", parserLastChar(p));
         p->data.textbuf[p->data.textbuf_idx++] = parserLastChar(p);
-        parserAdvance(p,1);
+        //parserAdvance(p,1);
         
         if (parserLastChar(p) != '\n' && parserLastChar(p) != '\t' && parserLastChar(p)  != ' ' && parserLastChar(p) != '<')
             contenu_lu = true;
         parserAdvance(p, 1);
+        
+        if (parserLastChar(p) == '<')
+        {
+            if (strncmp(endbuf, p->data.contenu + parserGetPos(p), endbuf_idx) == 0)
+            {
+                break;
+            }
+            else
+            {
+                if (parserBaliseIsVoid(p->data.balisebuf))
+                    break;
+
+                while (parserLastChar(p) == '<' && strncmp(endbuf, p->data.contenu + parserGetPos(p), endbuf_idx) != 0)
+                {
+                    //printf("hi\n");
+                    p->data.textbuf[p->data.textbuf_idx++] = parserLastChar(p);
+                    parserAdvance(p,1);
+                }
+            }
+        }
     }
     p->data.textbuf[p->data.textbuf_idx] = '\0';
 
@@ -168,12 +212,17 @@ int parserParseData(Parser *p)
 
             // ici la balise est bien cloturee, donc on l'ajoute
             printf("ajout de balise avec texte : %s\n", p->data.balisebuf);
-                
-            ParserText t = {strdup(p->data.textbuf), strlen(p->data.textbuf)};
-            ParserBalise b = {strdup(p->data.balisebuf), t, NULL};
             
-            LIST_PUSH(p->textList, t, ParserText);
-            LIST_PUSH(p->baliseList, b, ParserBalise);
+            size_t textlen = strlen(p->data.textbuf);
+            
+            text = (ParserText){strdup(p->data.textbuf), textlen};
+            //ParserBalise b = {strdup(p->data.balisebuf), t, NULL};
+            
+            LIST_POP(p->data.balisePile, last, ParserBalise);
+            last.contenu = text;
+
+            LIST_PUSH(p->textList, text, ParserText);
+            LIST_PUSH(p->baliseList, last, ParserBalise);
         }
         else 
         {
@@ -216,6 +265,10 @@ int parserCreate(Parser* p, const char* data)
     if (!p->textList.contenu)
         return PARSER_ERROR_INVALID_POINTER;
 
+    LIST_INIT(p->data.balisePile, ParserBalisePile, ParserBalise);
+    if (!p->data.balisePile.contenu)
+        return PARSER_ERROR_INVALID_POINTER;
+
     int res = 0;
 
     printf("Parser commence\n");
@@ -223,7 +276,6 @@ int parserCreate(Parser* p, const char* data)
     {
         res = parserParseData(p);
         
-        printf("boucle\n");
         if (res)
         {
             switch (res)
@@ -233,12 +285,14 @@ int parserCreate(Parser* p, const char* data)
                 case PARSER_ERROR_INVALID_ARGUMENT : printf("Invalid arg\n"); break;
                 case PARSER_FUNCTION_SUCCESS : printf("Function success\n");break;
                 case PARSER_SUCCESS : printf("wtf\n"); break;
+                case PARSER_ERROR_INVALID_FORMAT: printf("Erreur de syntaxe dans le fichier HTML\n"); break;
                 default:
                     printf("Erreur inconnue : %d\n", res);
             }
             return res;
-
         }
+
+        printf("boucle\n");
     } 
 
     //parserBalisePileFree(&balisepile);
