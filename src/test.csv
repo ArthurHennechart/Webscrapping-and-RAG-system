@@ -1,3 +1,749 @@
-0,8,Bonjour,
-1,34,Ceci est un test,avec retour ligne
-2,15,Dernière ligne
+0,0,
+1,0,
+2,87,Présentation des diplômes - Télécom Physique Strasbourg - Université de Strasbourg
+3,0,
+4,16,Aller au contenu
+5,0,
+6,23,Aller au menu principal
+7,0,
+8,23,Aller au menu principal
+9,0,
+10,24,Aller au menu secondaire
+11,0,
+12,21,Aller à la recherche
+13,0,
+14,0,
+15,0,
+16,0,
+17,0,
+18,0,
+19,0,
+20,0,
+21,22,École d’ingénieurs
+22,0,
+23,11, Strasbourg
+24,0,
+25,0,
+26,0,
+27,0,
+28,0,
+29,0,
+30,0,
+31,0,
+32,0,
+33,0,
+34,10,Strasbourg
+35,0,
+36,0,
+37,0,
+38,0,
+39,0,
+40,0,
+41,0,
+42,0,
+43,0,
+44,0,
+45,0,
+46,0,
+47,6,École
+48,0,
+49,0,
+50,0,
+51,0,
+52,24,Présentation de l'Ecole
+53,0,
+54,22,Contacter nos services
+55,0,
+56,8,Qualité
+57,0,
+58,22,Développement Durable
+59,0,
+60,41,Objectif égalité, parité, diversité !
+61,0,
+62,24,Gouvernance et direction
+63,0,
+64,6,Campus
+65,0,
+66,10,Historique
+67,0,
+68,18,Journal de l'Ecole
+69,0,
+70,19,Foire Aux Questions
+71,0,
+72,0,
+73,0,
+74,9,Formation
+75,0,
+76,0,
+77,0,
+78,0,
+79,27,Présentation des diplômes
+80,0,
+81,37,Département Informatique et Réseaux
+82,0,
+83,49,Département Ingénierie des Signaux et Systèmes
+84,0,
+85,21,Département Physique
+86,0,
+87,52,Département Sciences et Technologies pour la Santé
+88,0,
+89,37,Formation d'ingénieurs en alternance
+90,0,
+91,16,Master Recherche
+92,0,
+93,19,Projets ingénieurs
+94,0,
+95,28,Offre de formation 2025-2026
+96,0,
+97,0,
+98,0,
+99,10,Ressources
+100,0,
+101,0,
+102,0,
+103,0,
+104,6,FabLab
+105,0,
+106,8,InnovLab
+107,0,
+108,0,
+109,0,
+110,9,Recherche
+111,0,
+112,0,
+113,0,
+114,0,
+115,23,Recherche et Innovation
+116,0,
+117,43,Le Carnot Télécom et Société Numérique
+118,0,
+119,0,
+120,0,
+121,13,International
+122,0,
+123,0,
+124,0,
+125,0,
+126,25,Relations Internationales
+127,0,
+128,18,Mobilité entrante
+129,0,
+130,18,Mobilité sortante
+131,0,
+132,0,
+133,0,
+134,11,Entreprises
+135,0,
+136,0,
+137,0,
+138,0,
+139,31,Les Relations Ecole-Entreprises
+140,0,
+141,26,Le Forum Ecole-Entreprises
+142,0,
+143,33,Les "conférences Métier" de TPS
+144,0,
+145,27,Déposer une offre de stage
+146,0,
+147,37,Le Projet Ingénieur à votre service
+148,0,
+149,20,Taxe d'Apprentissage
+150,0,
+151,0,
+152,0,
+153,14,Vie étudiante
+154,0,
+155,0,
+156,0,
+157,0,
+158,9,Bienvenue
+159,0,
+160,26,Associations et activités
+161,0,
+162,19,Vivre à Strasbourg
+163,0,
+164,19,Retrait de diplôme
+165,0,
+166,0,
+167,0,
+168,9,Admission
+169,0,
+170,0,
+171,0,
+172,0,
+173,0,
+174,0,
+175,0,
+176,0,
+177,0,
+178,0,
+179,0,
+180,0,
+181,0,
+182,0,
+183,0,
+184,0,
+185,0,
+186,0,
+187,0,
+188,0,
+189,2,FR
+190,0,
+191,2,EN
+192,0,
+193,0,
+194,0,
+195,0,
+196,0,
+197,0,
+198,16,Vous êtes ici :
+199,7,Accueil
+200,0,
+201,9,Formation
+202,0,
+203,27,Présentation des diplômes
+204,0,
+205,0,
+206,0,
+207,9,Formation
+208,27,Présentation des diplômes
+209,0,
+210,37,Département Informatique et Réseaux
+211,0,
+212,49,Département Ingénierie des Signaux et Systèmes
+213,0,
+214,21,Département Physique
+215,0,
+216,52,Département Sciences et Technologies pour la Santé
+217,0,
+218,37,Formation d'ingénieurs en alternance
+219,0,
+220,16,Master Recherche
+221,0,
+222,19,Projets ingénieurs
+223,0,
+224,28,Offre de formation 2025-2026
+225,0,
+226,0,
+227,0,
+228,8,Contacts
+229,0,
+230,0,
+231,0,
+232,13,Sandra Muller
+233,0,
+234,0,
+235,25,Tél : +33(0) 368 854 357
+236,0,
+237,0,
+238,0,
+239,0,
+240,0,
+241,0,
+242,0,
+243,25,Tél : +33(0) 368 854 387
+244,0,
+245,0,
+246,0,
+247,0,
+248,16,Annuaire UNISTRA
+249,0,
+250,0,
+251,18,Intranet Personnel
+252,0,
+253,0,
+254,17,Intranet Etudiant
+255,0,
+256,0,
+257,14,ERNEST UNISTRA
+258,0,
+259,0,
+260,0,
+261,0,
+262,0,
+263,0,
+264,0,
+265,0,
+266,0,
+267,0,
+268,0,
+269,0,
+270,24,Suivez nous sur Facebook
+271,0,
+272,0,
+273,0,
+274,0,
+275,0,
+276,0,
+277,0,
+278,0,
+279,0,
+280,0,
+281,23,Suivez nous sur YouTube
+282,0,
+283,0,
+284,0,
+285,0,
+286,0,
+287,0,
+288,46,Découvrez nos formations et la vie à l'Ecole
+289,0,
+290,84,,                      Télécom Physique Strasbourg, join us !,                    
+291,0,
+292,0,
+293,0,
+294,0,
+295,0,
+296,0,
+297,0,
+298,0,
+299,0,
+300,28,Témoignage Parcours métier
+301,0,
+302,128,,                      Conférence Sébastien Delmas, de Télécom Physique Strasbourg à la Silicon Valley,                    
+303,0,
+304,0,
+305,0,
+306,0,
+307,0,
+308,0,
+309,0,
+310,0,
+311,0,
+312,0,
+313,27,Présentation des diplômes
+314,0,
+315,0,
+316,0,
+317,0,
+318,0,
+319,0,
+320,0,
+321,0,
+322,0,
+323,0,
+324,0,
+325,0,
+326,68,La physique au cœur des sciences et technologies de l’information
+327,0,
+328,0,
+329,0,
+330,0,
+331,0,
+332,0,
+333,51,développement durable et la transition écologique
+334,0,
+335,0,
+336,329,La formation scientifique aborde des notions de développement soutenable et de sobriété numérique maîtrisée, intègre un cours d’épistémologie sur la construction des savoirs et propose des conférences sur des sujets faisant débat, permettant ainsi de développer un jugement d’ingénieur responsable et de citoyen.
+337,0,
+338,0,
+339,0,
+340,58,Trois formations d’ingénieurs sous statut d’étudiant
+341,131,À partir de la rentrée 2026, notre formation en ingénierie pour la santé, pionnière en France, est renouvelée et enrichie !  
+342,318,Doublement du nombres de places au Concours Mines-Télécom pour le diplôme d'ingénieur Technologies de l'Information pour la Santé ! Deux années de formation dans les sciences de l'ingénieur appliquées à la santé, et une troisième année où vous choisirez vos 3 thématiques préférées parmi 6 proposées.
+343,12,Plus d'infos
+344,0,
+345,0,
+346,0,
+347,163,En parallèle, le diplôme d'ingénieur généraliste se recentre sur les options du département Ingénierie des signaux et systèmes et du département Physique.
+348,0,
+349,85,Accessibles après une CPGE (classe préparatoire aux grandes écoles) ou sur titre :
+350,24,ingénieur généraliste
+351,0,
+352,14,Fiche diplôme
+353,9,français
+354,7,anglais
+355,2,1A
+356,2,2A
+357,2,3A
+358,0,
+359,0,
+360,80,ingénieur spécialisé Technologies de l'Information pour la Santé (TI Santé)
+361,0,
+362,14,Fiche diplôme
+363,9,français
+364,7,anglais
+365,2,1A
+366,2,2A
+367,2,3A
+368,0,
+369,0,
+370,53,ingénieur spécialisé Informatique et Réseaux (IR)
+371,0,
+372,14,Fiche diplôme
+373,9,français
+374,7,anglais
+375,2,1A
+376,2,2A
+377,2,3A
+378,0,
+379,0,
+380,0,
+381,15,double diplôme
+382,0,
+383,304,La 3e année peut être effectuée dans un autre établissement en mobilité internationale. Une période de 16 semaines minimum doit être effectuée à l’étranger, l'apprentissage de 2 langues étrangères est obligatoire et le niveau B2 en anglais est exigé pour obtenir le diplôme d'ingénieur.,
+384,23,Forum Ecole-Entreprises
+385,0,
+386,0,
+387,0,
+388,0,
+389,43,Une formation d’ingénieurs en alternance
+390,11,ITII Alsace
+391,0,
+392,68,ingénieur spécialisé Électronique et Systèmes Numériques (ESN)
+393,0,
+394,0,
+395,14,Fiche diplôme
+396,9,français
+397,7,anglais
+398,2,1A
+399,2,2A
+400,2,3A
+401,0,
+402,0,
+403,0,
+404,0,
+405,0,
+406,0,
+407,0,
+408,0,
+409,0,
+410,215,Ces 4 diplômes d'ingénieurs sont accrédités par la CTI (Commission des Titres d’Ingénieurs), habilités par le ministère de l'Enseignement supérieur et de la Recherche (MESR) et ont obtenu le label EUR-ACE.
+411,0,
+412,0,
+413,0,
+414,0,
+415,38,Informations concernant les admissions
+416,0,
+417,0,
+418,0,
+419,0,
+420,0,
+421,64,Un Master Images, Robotique et Ingénierie pour le Vivant (IRIV)
+422,0,
+423,0,
+424,0,
+425,0,
+426,11,master IRIV
+427,0,
+428,0,
+429,0,
+430,48, Imagerie et Robotique Médicale et Chirurgicale
+431,5,ICube
+432,32,Institut Hospitalo-Universitaire
+433,5,IRCAD
+434,5,IGBMC
+435,0,
+436,0,
+437,0,
+438,0,
+439,14,Les carrières
+440,290,Les élèves de l'Ecole bénéficient d'une formation d’excellence en capacité de répondre aux défis de l’innovation dans de nombreux secteurs stratégiques des Technologies de l’Information et de la Communication. Plus de 50% de nos ingénieurs travaillent dans de grands groupes.
+441,48,diplômés en  2022 est de 40 k€  avec primes 
+442,0,
+443,0,
+444,0,
+445,0,
+446,0,
+447,32,Principaux secteurs d'activités
+448,0,
+449,0,
+450,0,
+451,0,
+452,0,
+453,0,
+454,0,
+455,0,
+456,0,
+457,0,
+458,0,
+459,0,
+460,0,
+461,0,
+462,0,
+463,0,
+464,0,
+465,0,
+466,0,
+467,0,
+468,11,Actualités
+469,0,
+470,0,
+471,0,
+472,0,
+473,0,
+474,0,
+475,56,Les élèves de TPS s'impliquent dans la Strasbourgeoise
+476,162,,            ,         Bravo à la belle équipe de 64 étudiant·e·s qui s'est mobilisée pour une cause qui lui tenait à cœur : le cancer du sein ! ,        
+477,0,
+478,0,
+479,0,
+480,39,Élections générales (décembre 2025)
+481,190,,            ,         Élections générales des représentants des personnels enseignants-chercheurs, enseignants, BIATPSS et des étudiants aux Conseils de Télécom Physique... ,        
+482,0,
+483,0,
+484,0,
+485,24,Coup de théâtre à TPS
+486,195,,            ,         La mission Égalité, parité, diversité de l'université a proposé à 55 élèves de 2e et 3e année de Télécom Physique Strasbourg, le mardi 30 septembre... ,        
+487,0,
+488,0,
+489,0,
+490,42,Village des services  pour nos élèves 1A
+491,192,,            ,         Le 18 septembre 2025, les élèves de première année ont découvert  l'ensemble des ressources dont ils pourront bénéficier durant les 3 années de leur... ,        
+492,0,
+493,0,
+494,0,
+495,50,Baptême de la promotion 2028 « Nelson Mandela »
+496,179,,            ,         M.Franck Dupuy (Head of Services Operations / Alcatel Lucent Enterprise) devient le parrain de la promotion 2028 de Télécom Physique Strasbourg. ,        
+497,0,
+498,0,
+499,0,
+500,55,La plus haute marche du podium pour les élèves de TPS
+501,192,,            ,         Rencontres robotiques de la voiture autonome à Cachan : cette année, des étudiants de TPS (spécialité                                  Électronique et... ,        
+502,0,
+503,0,
+504,0,
+505,34,Alors, pourquoi avoir choisi TPS ?
+506,150,,            ,         Nos étudiants présentent les atouts de Télécom Physique Strasbourg, expliquent leur choix et leur satisfaction !! ,        
+507,0,
+508,0,
+509,0,
+510,83,TPS accueille un Professeur brésilien dans le cadre d'un partenariat international
+511,179,,            ,         Nous avons accueilli ce mercredi 18 juin 2025 le Prof. Alexandre Romariz de l'Université de Brasilia (UnB) dans le cadre de notre programme de... ,        
+512,0,
+513,0,
+514,0,
+515,62,Journées du réseau AMPERE 2025 à TPS les 26 et 27 juin 2025
+516,190,,            ,         Ces journées permettront d'aborder plusieurs thématiques : l'apprentissage, la démarche DDRS (développement durable et responsabilité sociétale), et... ,        
+517,0,
+518,0,
+519,0,
+520,64,Une délégation de directeurs informatique découvre l'InnovLab
+521,181,,            ,         Le 7 mai 2025, l'InnovLab a eu le plaisir d'accueillir une délégation de Directeurs informatique BGNW "BenutzerGruppe NetzWerke" menée par ALE... ,        
+522,0,
+523,0,
+524,0,
+525,41,Robotech Girls Day à TPS le 20 mars 2025
+526,195,,            ,         L’objectif de cet évènement était est de faire découvrir les métiers du numérique et de la tech aux collégiennes de 3ème et aux lycéennes de 2nde de... ,        
+527,0,
+528,0,
+529,0,
+530,111,Le Forum École Entreprises : temps fort de la construction du projet professionnel de nos élèves ingénieurs
+531,194,,            ,         Ce forum annuel a permis aux élèves ingénieurs d'aller à la rencontre des entreprises partenaires dont un grand nombre est généralement représenté par... ,        
+532,0,
+533,0,
+534,0,
+535,67,Journée portes ouvertes à TPS : une journée riche en échanges !
+536,188,,            ,         Nos enseignants-chercheurs et nos élèves ingénieurs ont  permis au public de connaître nos cursus, visiter nos locaux et découvrir nos équipements... ,        
+537,0,
+538,0,
+539,0,
+540,146,Cette année, Télécom Physique Strasbourg atteint la 47e place sur 172 écoles d'ingénieurs classées au classement de &quot,L'Étudiant&quot,.
+541,189,,            ,         Télécom Physique Strasbourg continue sa progression, c'est une véritable récompense saluant le travail des équipes pédagogiques, administratives et... ,        
+542,0,
+543,0,
+544,0,
+545,74,TPS - 1re place, pour la 3e année consécutive, au classement DAUR 2024 !
+546,188,,            ,         Télécom Physique Strasbourg monte sur la première marche du podium des écoles d'ingénieurs proposant un diplôme orienté santé (1re place pour la... ,        
+547,0,
+548,0,
+549,0,
+550,98,TPS à l'honneur - Hackathon du Conseil de l'Europe “Digital Future of Justice 2.0” à Bologne
+551,166,,            ,         TPS à la 3e place lors de la 2e édition du prestigieux Hackathon Digital "Solutions for interconnected judicial systems in Europe"  ,        
+552,0,
+553,0,
+554,0,
+555,129,The Upper Rhine Mobile Robotic Challenge : une excellente 3e place pour Télécom Physique Strasbourg et le prix spécial du jury
+556,187,,            ,         Télécom Physique Strasbourg se distingue en participant à The Upper Rhine Mobile Robotic Challenge les 26 et 27 novembre 2024 dans le cadre du Salon... ,        
+557,0,
+558,0,
+559,0,
+560,73,InTech - Nouvelle chaire industrielle : devenez l’un de nos mécènes !
+561,194,,            ,         InTech, c’est l’innovation technologique aux frontières de l’intelligence artificielle, de la robotique et de l’internet des objets.,Notre objectif :... ,        
+562,0,
+563,0,
+564,0,
+565,21,Découvrir l'InnovLab
+566,86,,            ,         Ici et ensemble, inventons les technologies de demain ,        
+567,0,
+568,0,
+569,0,
+570,89,Cérémonie d'inauguration de l'InnovLab de Télécom Physique Strasbourg le 19 juin 2024
+571,185,,            ,         A l'occasion de la cérémonie d'inauguration, M. Fabien Prégaldiny, directeur de Télécom Physique Strasbourg était accompagné des financeurs et... ,        
+572,0,
+573,0,
+574,0,
+575,79,Campagne de recrutement des enseignants-chercheurs (session synchronisée 2024)
+576,99,,            ,         Profil Enseignement : Informatique,Publication au 22 février 2024 ,        
+577,0,
+578,0,
+579,0,
+580,21,Elles choisissent TPS
+581,195,,            ,         Une excellente nouvelle pour commencer l'année 2024 : le taux de féminisation n'a jamais été aussi élevé que pour notre dernière promotion intégrée à... ,        
+582,0,
+583,0,
+584,0,
+585,99,C'est officiel : Physique Strasbourg Ingénierie - PSI obtient le statut de « Junior-Entreprise »
+586,177,,            ,         Télécom Physique Strasbourg est très fière du travail accompli par les mandats de PSI qui a permis ce passage à la marque Junior-Entreprise ,        
+587,0,
+588,0,
+589,0,
+590,72,Au Sénégal, nos étudiants illuminent l'avenir avec le projet Mbiddi !
+591,188,,            ,         Sept étudiants de Télécom Physique Strasbourg* ont récemment entrepris un projet à Mbiddi, un village du Sénégal, où ils ont choisi de consacrer... ,        
+592,0,
+593,0,
+594,0,
+595,59,Télécom Physique Strasbourg fusionne les usages de l’IA
+596,196,,            ,         Avec sa future plateforme « InnovLab », TPS va décloisonner les disciplines scientifiques tout en contribuant à l’étude de l’impact de l’IA, et, plus... ,        
+597,0,
+598,0,
+599,38,>,,,  ,    ,      ,        ,          
+600,0,
+601,22,Toutes les actualités
+602,0,
+603,0,
+604,0,
+605,13,Prochainement
+606,0,
+607,0,
+608,0,
+609,0,
+610,0,
+611,52,,                Aucun élément publié récemment 
+612,38,>,,,  ,    ,      ,        ,          
+613,0,
+614,14,Agenda complet
+615,0,
+616,0,
+617,0,
+618,0,
+619,0,
+620,0,
+621,17,Téléchargements
+622,0,
+623,117,,                  ,                      Fiche diplôme filière généraliste,                    ,                
+624,3,pdf
+625,42,,                  (2 Mo),                
+626,0,
+627,0,
+628,0,
+629,0,
+630,140,,                  ,                      Fiche diplôme Technologies de l'Information pour la  Santé,                    ,                
+631,3,pdf
+632,44,,                  (273 Ko),                
+633,0,
+634,0,
+635,0,
+636,0,
+637,119,,                  ,                      Fiche diplôme Informatique et Réseaux,                    ,                
+638,3,pdf
+639,42,,                  (1 Mo),                
+640,0,
+641,0,
+642,0,
+643,0,
+644,149,,                  ,                      Fiche diplôme électronique et systèmes numériques (en alternance),                    ,                
+645,3,pdf
+646,42,,                  (2 Mo),                
+647,0,
+648,0,
+649,0,
+650,0,
+651,161,,                  ,                      Fiche diplôme Master recherche : Imagerie, Robotique, Ingénierie pour le Vivant,                    ,                
+652,3,pdf
+653,42,,                  (1 Mo),                
+654,0,
+655,0,
+656,0,
+657,0,
+658,117,,                  ,                      Présentation des projets ingénieurs,                    ,                
+659,3,pdf
+660,42,,                  (1 Mo),                
+661,0,
+662,0,
+663,0,
+664,0,
+665,148,,                  ,                      Présentation des projets ingénieurs de la formation en atlternance,                    ,                
+666,3,pdf
+667,42,,                  (1 Mo),                
+668,0,
+669,0,
+670,0,
+671,0,
+672,0,
+673,0,
+674,0,
+675,0,
+676,0,
+677,4,>,  
+678,29,Télécom Physique Strasbourg
+679,9,Pôle API
+680,22,Contacter nos services
+681,26,Horaires et plans d'accès
+682,16,Une suggestion ?
+683,0,
+684,31,DCWeb - Direction du numérique
+685,12,Plan du site
+686,0,
+687,17,Mentions légales
+688,0,
+689,8,Crédits
+690,0,
+691,0,
+692,0,
+693,0,
+694,0,
+695,13,Accès direct
+696,11,Actualités
+697,0,
+698,6,Agenda
+699,0,
+700,8,Flux RSS
+701,0,
+702,26,Horaires et plans d'accès
+703,0,
+704,18,Intranet Personnel
+705,0,
+706,17,Intranet Etudiant
+707,0,
+708,3,ENT
+709,0,
+710,0,
+711,0,
+712,7,&times,
+713,0,
+714,0,
+715,0,
+716,0,
+717,23,Rechercher dans le site
+718,0,
+719,23,Formulaire de recherche
+720,13,Recherche de:
+721,0,
+722,0,
+723,0,
+724,0,
+725,7,&times,
+726,0,
+727,0,
+728,0,
+729,0,
+730,0,
+731,0,
+732,0,
+733,0,
+734,0,
+735,0,
+736,0,
+737,0,
+738,0,
+739,0,
+740,0,
+741,0,
+742,0,
+743,0,
+744,0,
+745,0,
+746,0,
+747,0,
+748,0,

@@ -48,6 +48,12 @@ typedef struct ParserData
 
     ParserBalisePile balisePile;
     
+    ParserBalise currentBalise;
+    bool balise_void;
+    bool dans_script;
+
+    bool contenu_lu;
+
     char textbuf[3000];
     size_t textbuf_idx;
 

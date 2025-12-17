@@ -28,8 +28,13 @@
                 listname.capacity*=2;\
                 listname.contenu = (type*)realloc(listname.contenu, listname.capacity*sizeof(type));\
             }\
-            type e = listname.contenu[--listname.size]
+            type* e = &(listname.contenu[--listname.size])
 
+#define LIST_TAIL(listname, e, type)\
+            type* e = &(listname.contenu[listname.size - 1])
+
+#define LIST_HEAD(listname, e, type)\
+            type* e = &(listname.contenu[0])
 
 // fonctions privees pour manipulation de listes
 //static int list_init(void* list);
