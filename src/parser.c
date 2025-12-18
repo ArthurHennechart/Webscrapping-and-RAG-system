@@ -1,5 +1,6 @@
 #include "../include/parser.h"
 
+
 const char voidbalises[][30] = {
     "!DOCTYPE",
     "br",
@@ -18,6 +19,11 @@ const char voidbalises[][30] = {
 };
 const size_t nb_voidbalises = 13;
 
+const char inlinebalises[][30] = {
+    "span",
+    "strong"
+};
+const size_t nb_inlinebalises = 2;
 /////
 
 bool parserBaliseIsVoid(const char* name)
@@ -28,6 +34,15 @@ bool parserBaliseIsVoid(const char* name)
 
     return false;
 } 
+
+bool parserBaliseIsInline(const char* name)
+{
+    for (size_t i = 0; i < nb_inlinebalises; i += 1)
+        if (strcmp(name, inlinebalises[i]) == 0)
+            return true;
+
+    return false;
+}
 
 int parserGetPos(Parser* p)
 {
@@ -88,7 +103,7 @@ int parserParseBaliseOuvrante(Parser* p)
     if (parserEnded(p) == PARSER_END_REACHED)
         return PARSER_END_REACHED;
    
-    p->data.textbuf_idx = 0;
+
     p->data.balisebuf_idx = 0;
     
     p->data.dans_script = false;
@@ -96,16 +111,13 @@ int parserParseBaliseOuvrante(Parser* p)
     // ignorer les commentaires
     if (parserRelCharAt(p,0) == '!' && parserRelCharAt(p,1) == '-' && parserRelCharAt(p,2) == '-')
     {
-        ////printf("commentaire : %c%c%c\n", data[i], data[i+1], data[i+2]);
         parserAdvance(p, 3);
         while (!(parserRelCharAt(p,0) == '-' && parserRelCharAt(p,1) == '-' && parserRelCharAt(p,2) == '>'))
             parserAdvance(p, 1);
         parserAdvance(p,2);
-        ////printf("%c%c%c\n", data[i-2], data[i-1], data[i]);
         return PARSER_CONTINUE;
     }
 
-    p->data.contenu_lu = false;
     
     // lire le nom de la balise
     while (parserLastChar(p) != ' ' && parserLastChar(p) != '>')
@@ -115,14 +127,22 @@ int parserParseBaliseOuvrante(Parser* p)
     }
     p->data.balisebuf[p->data.balisebuf_idx] = '\0';
      
-    // on fait un push de la nouvelle balise (si elle n'est pas un script) 
-    p->data.currentBalise = (ParserBalise){strdup(p->data.balisebuf), (ParserText){0}};
-    
-    p->data.dans_script = strcmp(p->data.balisebuf, "script") == 0;
-    
-    p->data.balise_void = (parserBaliseIsVoid(p->data.currentBalise.nom) == true);
+    // on fait un push de la nouvelle balise (si elle n'est pas un script)
+    p->data.currentBalise = (ParserBalise){0};
+    p->data.currentBalise.nom = strdup(p->data.balisebuf);
+    p->data.currentBalise.contenu = (ParserText){0};
+    p->data.currentBalise.isVoid = (parserBaliseIsVoid(p->data.currentBalise.nom) == true);
+    p->data.currentBalise.isInline = (parserBaliseIsInline(p->data.currentBalise.nom) == true);
 
-    if (p->data.balise_void == false)
+    p->data.dans_script = strcmp(p->data.balisebuf, "script") == 0;
+
+    if (!p->data.currentBalise.isInline)
+    {
+       p->data.textbuf_idx = 0;
+       p->data.contenu_lu = false;
+    }
+
+    if (p->data.currentBalise.isVoid == false)
     {   LIST_PUSH(p->data.balisePile, p->data.currentBalise, ParserBalise);}
     else
     {/*printf("void: %s\n", p->data.balisebuf);*/ p->data.contenu_lu = false;}
@@ -179,22 +199,42 @@ int parserParseBaliseFermante(Parser* p)
         parserAdvance(p, 1);
     }
 
-    
-    // ici la balise est bien cloturee, donc on l'ajoute
-    size_t textlen = (p->data.contenu_lu) ? strlen(p->data.textbuf) : 0;
-    char* cnt = (p->data.contenu_lu) ? strdup(p->data.textbuf) : NULL;
-    ParserText text = (ParserText){strdup(p->data.textbuf), textlen};
-    
-    //if (p->data.contenu_lu)
-    printf("ajout de balise %s avec texte : %s\n", p->data.currentBalise.nom, p->data.textbuf);
-    
-    tail->contenu = text;
+    bool parent_inline = true;
     LIST_POP(p->data.balisePile, last, ParserBalise); 
     
+    if (p->data.balisePile.size > 0)
+    {
+        LIST_TAIL(p->data.balisePile, beforelast, ParserBalise);
+        if (!beforelast->isInline)
+        {   
+            //printf("\navant dernier de %s = %s\n", tail->nom , beforelast->nom);
+            //printf("buf = %s\n\n", p->data.textbuf);
+            parent_inline = false;
+        }
+        //else
+        //{
+        //    printf("\navant dernier de %s = %s NOT inline\n", tail->nom , beforelast->nom);
+        //}
+    }
+    
+    // ici la balise est bien cloturee, donc on l'ajoute
+    bool cond = (p->data.contenu_lu && !tail->isInline);
+    size_t textlen = (cond) ? strlen(p->data.textbuf) : 0;
+    char* cnt = (cond) ? strdup(p->data.textbuf) : NULL;
+    ParserText text = (ParserText){cnt, textlen};
+    
+    
+    tail->contenu = text;
+    
+    //if (p->data.contenu_lu)
+        //printf("ajout de balise %s avec texte : %s\n", tail->nom, p->data.textbuf);
+    
+
     LIST_PUSH(p->textList, text, ParserText);
     LIST_PUSH(p->baliseList, *tail, ParserBalise);
 
-    p->data.contenu_lu = false;
+    if (!tail->isInline)
+        p->data.contenu_lu = false;
 
     return PARSER_FUNCTION_SUCCESS;
 }
@@ -204,35 +244,34 @@ int parserParseText(Parser* p)
     if (parserEnded(p) == PARSER_END_REACHED)
         return PARSER_END_REACHED;
 
+    // lecture du contenu interne de la balise s'il y en a
     while (parserLastChar(p) != '<')
     {
+        // on lit les caracteres un par un
         p->data.textbuf[p->data.textbuf_idx++] = parserLastChar(p);
         if (parserLastChar(p) != '\n' && parserLastChar(p) != '\t' && parserLastChar(p)  != ' ' && parserLastChar(p) != '<')
             p->data.contenu_lu = true;
         parserAdvance(p, 1);
         
+        // si on est dans une balise script ou une balise non fermante, on ignore le contenu
         if (p->data.dans_script)
             p->data.contenu_lu = false;
-        
-        if (p->data.balise_void)
+        if (p->data.currentBalise.isVoid)
             p->data.contenu_lu = false;
         
+        // si on rencontre une fleche ouvrante deux cas possibles
+        // - si on est dans une balise script, ce caractere peut faire partie du contenu du script, donc on le skip
+        // - sinon, la prochaine balise peut etre une inline,
         if (parserLastChar(p) == '<' && p->data.dans_script)
         {
             bool valid = false;
             while ((valid = (strncmp("</script>", p->data.contenu + parserGetPos(p), strlen("</script>"))) == 0) == false && parserEnded(p) != PARSER_END_REACHED)
-            {
-                ////printf("%c", parserLastChar(p));
                 parserAdvance(p, 1);
                 
-            }
-            ////printf("\n");
 
             if (parserEnded(p) == PARSER_END_REACHED && !valid)
-            {
-                //printf("olala\n");
                 return PARSER_ERROR_INVALID_FORMAT;
-            }
+            
             if (valid)
                 break;
         }
@@ -337,8 +376,8 @@ int parserCreate(Parser* p, const char* data)
     //parserBalisePileFree(&balisepile);
     size_t l = p->baliseList.size;
 
-    printf("Size = %lu\n", l);
-    //for (size_t i = 0; i < 20; i += 1)
+    printf("\nNombre de balises parsees = %lu\n", l);
+    //for (size_t i = 0; i < l; i += 1)
     //{
     //    printf("\n-- Balise : %s\n", p->baliseList.contenu[i].nom); 
     //    if (p->baliseList.contenu[i].contenu.contenu)

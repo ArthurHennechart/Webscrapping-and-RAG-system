@@ -29,9 +29,19 @@ struct ParserText
     size_t size;
 };
 
+struct ParserBaliseInfo
+{ 
+    ParserBaliseCloseType closeType;
+    ParserBaliseInlineType inlineType;
+};
+
 struct ParserBalise
 {
     char* nom;
+   
+    bool isVoid;
+    bool isInline;
+
     ParserText contenu;
     ParserBaliseList* sousBalises;
 };

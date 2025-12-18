@@ -36,18 +36,24 @@
 #define LIST_HEAD(listname, e, type)\
             type* e = &(listname.contenu[0])
 
-// fonctions privees pour manipulation de listes
-//static int list_init(void* list);
-//static int list_add(void* list, size_t i ,void* el);
-//static int list_push(void* list, void* el);
-
 // Définitions pour le parser
-//LIST(ParserText, char*);
+typedef enum ParserBaliseCloseType
+{
+    PARSER_BALISE_CLOSE_TYPE_VOID,
+    PARSER_BALISE_CLOSE_TYPE_CLOSES
+} ParserBaliseCloseType;
+
+typedef enum ParserBaliseInlineType
+{
+    PARSER_BALISE_INLINE_TYPE_BLOCK,
+    PARSER_BALISE_INLINE_TYPE_INLINE
+} ParserBaliseInlineType;
+
 typedef struct ParserText ParserText;
+
+typedef struct ParserBaliseInfo ParserBaliseInfo;
 typedef struct ParserBalise ParserBalise;
 
-//LIST(ParserTextList, ParserText, size_t totalTextLen;);
-//LIST(ParserBaliseList, ParserBalisei,);
 typedef struct ParserTextList ParserTextList;
 typedef struct ParserBaliseList ParserBaliseList;
 
