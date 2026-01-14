@@ -146,3 +146,35 @@ int ioEcrireCSV(const char *src, Parser p)
 }
 
     
+int ioConcatText(const char *src, Parser p)
+{
+    size_t sz = p.textList.totalTextsize;
+    size_t nb = p.TextList.size;
+
+    char *buffer = malloc(sz+nb+1);
+    if (!buffer)
+        return 0;
+    
+    size_t cur_size =0;
+
+    for (size_t i=0; i<nb; i++)
+    {
+        if (!p.textList.texts[i].contenu)
+            continue;
+        
+        memcpy(buffer +  cur_size, p.textList.text[i].contenu, p.textList.text[i].size);
+        cur_size += p.textList.text[i].size;
+        
+        if (buffer[cur_size]-1 != '\n')
+        {
+            buffer[cur_size]='\n';
+            cur_size++;
+        }
+    }
+    buffer[cur_size]='\0';
+
+    int r = ioEcrireFichier(src, buffer);
+
+    free(buffer);
+    return r;
+}
