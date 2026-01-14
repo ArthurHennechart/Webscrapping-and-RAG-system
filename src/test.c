@@ -3,11 +3,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include "tokenizer.h"
+#include "stopwords.h"
+#include "embedding.h"  
+
+
+void testTokenize();
+void testBoW();
+void testStopwords();
 
 int main()
 {
-    char* t;
-    t = ioOuvrirFicher("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
+    //char* t;
+    //t = ioOuvrirFicher("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
     
     //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
     
@@ -50,27 +58,73 @@ int main()
    //     p.textList.contenu[1].size +
    //     p.textList.contenu[2].size;
 
-    Parser p;
-    if (parserCreate(&p, t) != PARSER_SUCCESS)
-    {
-        printf("oops\n");
-        return 0;
-    }
-
-
-    int r = ioEcrireCSV("test.csv", p);
-
-    printf("Résultat écriture CSV = %d\n", r);
-
-
-    for (size_t i = 0; i < p.textList.size; i++)
-        free(p.textList.contenu[i].contenu);
-
-    free(p.textList.contenu);
-
+    //Parser p;
+    //if (parserCreate(&p, t) != PARSER_SUCCESS)
+    //{
+    //    printf("oops\n");
+    //    return 0;
+    //}
+    //
+    //int r = ioEcrireCSV("test.csv", p);
+    //
+    //printf("Résultat écriture CSV = %d\n", r);
+    //
+    //
+    //for (size_t i = 0; i < p.textList.size; i++)
+    //    free(p.textList.contenu[i].contenu);
+    //
+    //free(p.textList.contenu);
+    //
+    //return 0;
+    testTokenize();
+    testBoW();
+    testStopwords();
     return 0;
 }
 
 
+void testTokenize() {
+    char text[] = "Le chat dort";
+    char normalized[100];
+    normalizeText(normalized, text, strlen(text));
+    TokenList tokens;
+    tokenize(normalized, &tokens);
+    printf("Tokens count: %d\n", tokens.count);
+    for(int i=0; i<tokens.count; i++) printf("%s\n", tokens.words[i]);
+}
 
+void testBoW() {
+    Vocabulary vocab = {.size = 0};
+    DocumentBoW doc;
+    char tokens[3][MAX_WORD_LEN] = {"chat","dort","chat"};
+    buildBoW(&doc, tokens, 3, &vocab);
+    for(int i=0; i<vocab.size; i++)
+        printf("%s: %d\n", vocab.entries[i].word, vocab.entries[i].frequency);
+}
+
+void testStopwords() {
+    char text[] = "Le chat dort dans le salon";
+
+    char normalized[200];
+    normalizeText(normalized, text, strlen(text));
+
+    TokenList tokens;
+    tokenize(normalized, &tokens);
+
+    char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
+    size_t stopWordCount = loadStopWords("data/stopwords.txt", stopWords, MAX_STOPWORDS);
+
+    TokenList filtered;
+    filtered.count = 0;
+    for(int i = 0; i < tokens.count; i++) {
+        if(!isStopWord(tokens.words[i], stopWords, stopWordCount)) {
+            strcpy(filtered.words[filtered.count++], tokens.words[i]);
+        }
+    }
+
+    printf("Tokens après suppression des stopwords (%zu stopwords chargés) :\n", stopWordCount);
+    for(int i = 0; i < filtered.count; i++) {
+        printf("%s\n", filtered.words[i]);
+    }
+}
 
