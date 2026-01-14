@@ -2,13 +2,13 @@
 #include <string.h>
 #include <ctype.h>
 
-void normalizeText(char *dest, const char *src, size_t sz)
+void tokenizerNormalizeText(char *dest, const char *src, size_t sz)
 {
     for (size_t i = 0; i < sz && src[i] != '\0'; i++)
     {
         char c = src[i];
 
-        if (c == ';' || c == '\n')
+        if (c == ';' || c == '\n' || c == ',' || c == '.' || c == '!' || c == '?' || c == ':' || c == '"' || c == '\'' || c == '(' || c == ')' || c == '[' || c == ']' || c == '{' || c == '}' || c == '-' || c == '_')
             dest[i] = ' ';
         else
             dest[i] = tolower((unsigned char)c);
@@ -16,7 +16,7 @@ void normalizeText(char *dest, const char *src, size_t sz)
     dest[sz] = '\0';
 }
 
-void tokenize(char *text, TokenList *tokens)
+void tokenizerTokenize(char *text, TokenList *tokens)
 {
     tokens->count = 0;
     char *ptr = text;

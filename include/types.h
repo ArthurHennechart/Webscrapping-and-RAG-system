@@ -59,4 +59,7 @@ typedef struct ParserBaliseList ParserBaliseList;
 
 typedef struct Parser Parser;
 
+// Definitions pour la tokenization
+typedef struct TokenList TokenList;
+
 #endif

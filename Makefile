@@ -1,8 +1,8 @@
 CC = gcc
-LDFLAGS = -lm
+LDFLAGS = -lm -Wall -g -Wextra
 
 
-SOURCES = src/parser.c src/io.c src/test.c
+SOURCES = src/parser.c src/io.c src/test.c src/stopwords.c src/embedding.c src/tokenizer.c
 OBJECTS = $(SOURCES:.c=.o)
 TARGET = src/test
 

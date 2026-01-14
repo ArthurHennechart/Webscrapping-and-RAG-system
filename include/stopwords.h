@@ -1,14 +1,16 @@
 #ifndef STOPWORDS_H
 #define STOPWORDS_H
 
-#include "config.h"
 #include <stddef.h>
+#include <stdbool.h>
+#include "config.h"
 
-size_t loadStopWords(const char *filename,
+
+size_t stopwordsLoadStopWords(const char *filename,
                      char stopWords[][MAX_WORD_LEN],
                      size_t maxStopWords);
 
-int isStopWord(const char *word,
+bool stopwordsIsStopWord(const char *word,
                char stopWords[][MAX_WORD_LEN],
                size_t stopWordCount);
 

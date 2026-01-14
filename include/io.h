@@ -15,9 +15,9 @@ typedef enum ioModeFichier
     ioModeAppend
 } ioModeFichier;
 
-char* ioOuvrirFicher(const char *src, ioModeFichier mode);
+char* ioOuvrirFichier(const char *src, ioModeFichier mode);
 
-int ioEcrireFicher(const char *src, const char* contenu);
+int ioEcrireFichier(const char *src, const char* contenu);
 
 int ioEcrireParser(const char *src, Parser p);
 

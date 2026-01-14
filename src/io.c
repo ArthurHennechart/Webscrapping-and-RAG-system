@@ -1,7 +1,7 @@
 #include "../include/io.h"
 #include "../include/parser.h"
 
-char* ioOuvrirFicher(const char *src, ioModeFichier mode)
+char* ioOuvrirFichier(const char *src, ioModeFichier mode)
 {
     FILE* f=NULL;
     char* str = NULL;
@@ -47,7 +47,7 @@ char* ioOuvrirFicher(const char *src, ioModeFichier mode)
     return str;
 }
 
-int ioEcrireFicher(const char *src, const char* contenu)
+int ioEcrireFichier(const char *src, const char* contenu)
 {
     //0 en cas d'erreur, 1 sinon
     FILE* f = fopen(src, "w");
@@ -92,7 +92,7 @@ int ioEcrireParser(const char *src, Parser p)
     }
     buffer[cur_size] = '\0';
 
-    int r = ioEcrireFicher(src, buffer);
+    int r = ioEcrireFichier(src, buffer);
     free(buffer);
     return r;
 }
@@ -148,8 +148,8 @@ int ioEcrireCSV(const char *src, Parser p)
     
 int ioConcatText(const char *src, Parser p)
 {
-    size_t sz = p.textList.totalTextsize;
-    size_t nb = p.TextList.size;
+    size_t sz = p.textList.totalTextLen;
+    size_t nb = p.textList.size;
 
     char *buffer = malloc(sz+nb+1);
     if (!buffer)
@@ -159,11 +159,11 @@ int ioConcatText(const char *src, Parser p)
 
     for (size_t i=0; i<nb; i++)
     {
-        if (!p.textList.texts[i].contenu)
+        if (!p.textList.contenu[i].contenu)
             continue;
         
-        memcpy(buffer +  cur_size, p.textList.text[i].contenu, p.textList.text[i].size);
-        cur_size += p.textList.text[i].size;
+        memcpy(buffer +  cur_size, p.textList.contenu[i].contenu, p.textList.contenu[i].size);
+        cur_size += p.textList.contenu[i].size;
         
         if (buffer[cur_size]-1 != '\n')
         {

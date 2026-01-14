@@ -1,11 +1,12 @@
-#include "../include/io.h"
-#include "../include/parser.h"
+
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-#include "tokenizer.h"
-#include "stopwords.h"
-#include "embedding.h"  
+#include "../include/io.h"
+#include "../include/parser.h"
+#include "../include/tokenizer.h"
+#include "../include/stopwords.h"
+#include "../include/embedding.h"  
 
 
 void testTokenize();
@@ -14,7 +15,8 @@ void testStopwords();
 
 int main()
 {
-    //char* t;
+   
+    /*char* t;
     //t = ioOuvrirFicher("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
     
     //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
@@ -75,7 +77,8 @@ int main()
     //
     //free(p.textList.contenu);
     //
-    //return 0;
+    //return 0;*/
+    
     testTokenize();
     testBoW();
     testStopwords();
@@ -84,16 +87,20 @@ int main()
 
 
 void testTokenize() {
+    printf("\nTest tokenize 1\n\n");
+
     char text[] = "Le chat dort";
     char normalized[100];
-    normalizeText(normalized, text, strlen(text));
+    tokenizerNormalizeText(normalized, text, strlen(text));
     TokenList tokens;
-    tokenize(normalized, &tokens);
+    tokenizerTokenize(normalized, &tokens);
     printf("Tokens count: %d\n", tokens.count);
     for(int i=0; i<tokens.count; i++) printf("%s\n", tokens.words[i]);
 }
 
 void testBoW() {
+    printf("\nTest tokenize 2\n\n");
+
     Vocabulary vocab = {.size = 0};
     DocumentBoW doc;
     char tokens[3][MAX_WORD_LEN] = {"chat","dort","chat"};
@@ -103,21 +110,26 @@ void testBoW() {
 }
 
 void testStopwords() {
-    char text[] = "Le chat dort dans le salon";
+    printf("\nTest tokenize 3\n\n");
+
+    char text[] = "À la cuisine, le chat dort dans le salon";
 
     char normalized[200];
-    normalizeText(normalized, text, strlen(text));
+    tokenizerNormalizeText(normalized, text, strlen(text));
 
     TokenList tokens;
-    tokenize(normalized, &tokens);
+    tokenizerTokenize(normalized, &tokens);
 
     char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
-    size_t stopWordCount = loadStopWords("data/stopwords.txt", stopWords, MAX_STOPWORDS);
+
+    char* stpwords = ioOuvrirFichier("../data/stopwords.txt", ioModeRead);
+    //printf("fichier ouvert %s\n", stpwords);
+    size_t stopWordCount = stopwordsLoadStopWords(stpwords, stopWords, MAX_STOPWORDS);
 
     TokenList filtered;
     filtered.count = 0;
     for(int i = 0; i < tokens.count; i++) {
-        if(!isStopWord(tokens.words[i], stopWords, stopWordCount)) {
+        if(!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount)) {
             strcpy(filtered.words[filtered.count++], tokens.words[i]);
         }
     }
@@ -126,5 +138,6 @@ void testStopwords() {
     for(int i = 0; i < filtered.count; i++) {
         printf("%s\n", filtered.words[i]);
     }
+    
+    free(stpwords);
 }
-
