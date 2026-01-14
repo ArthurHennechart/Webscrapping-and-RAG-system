@@ -73,7 +73,7 @@ int ioEcrireParser(const char *src, Parser p)
     size_t sz = p.textList.totalTextLen;
     size_t nb = p.textList.size;
 
-    char *buffer = malloc(sz + 1 + nb);
+    char *buffer = (char*)calloc(sz + 1 + nb, sizeof(char));
     if (!buffer)
         return 0;
 

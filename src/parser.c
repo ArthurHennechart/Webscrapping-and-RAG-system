@@ -223,12 +223,10 @@ int parserParseBaliseFermante(Parser* p)
     char* cnt = (cond) ? strdup(p->data.textbuf) : NULL;
     ParserText text = (ParserText){cnt, textlen};
     
-    
     tail->contenu = text;
     
-    //if (p->data.contenu_lu)
-        //printf("ajout de balise %s avec texte : %s\n", tail->nom, p->data.textbuf);
-    
+    if (p->data.contenu_lu)
+        p->textList.totalTextLen += textlen;     
 
     LIST_PUSH(p->textList, text, ParserText);
     LIST_PUSH(p->baliseList, *tail, ParserBalise);

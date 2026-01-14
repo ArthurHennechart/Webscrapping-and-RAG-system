@@ -16,8 +16,8 @@ void testStopwords();
 int main()
 {
    
-    /*char* t;
-    //t = ioOuvrirFicher("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
+    char* t;
+    t = ioOuvrirFichier("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
     
     //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
     
@@ -60,12 +60,15 @@ int main()
    //     p.textList.contenu[1].size +
    //     p.textList.contenu[2].size;
 
-    //Parser p;
-    //if (parserCreate(&p, t) != PARSER_SUCCESS)
-    //{
-    //    printf("oops\n");
-    //    return 0;
-    //}
+    Parser p;
+    if (parserCreate(&p, t) != PARSER_SUCCESS)
+    {
+        printf("oops\n");
+        return 0;
+    }
+    printf("total text len = %lu\n", p.textList.totalTextLen);
+    ioEcrireParser("parsed.html", p);
+    free(t);
     //
     //int r = ioEcrireCSV("test.csv", p);
     //
