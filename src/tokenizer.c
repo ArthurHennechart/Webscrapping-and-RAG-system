@@ -2,19 +2,35 @@
 #include <string.h>
 #include <ctype.h>
 
+
 void tokenizerNormalizeText(char *dest, const char *src, size_t sz)
 {
-    for (size_t i = 0; i < sz && src[i] != '\0'; i++)
-    {
-        char c = src[i];
+    size_t j = 0;
 
-        if (c == ';' || c == '\n' || c == ',' || c == '.' || c == '!' || c == '?' || c == ':' || c == '"' || c == '\'' || c == '(' || c == ')' || c == '[' || c == ']' || c == '{' || c == '}' || c == '-' || c == '_')
-            dest[i] = ' ';
-        else
-            dest[i] = tolower((unsigned char)c);
+    for (size_t i = 0; i < sz; i++)
+    {
+        unsigned char c = src[i];
+
+        // remplacer ponctuation par espace
+        if (ispunct(c))
+        {
+            dest[j++] = ' ';
+        }
+        // convertir en minuscule
+        else if (isalpha(c))
+        {
+            dest[j++] = tolower(c);
+        }
+        // garder espaces
+        else if (isspace(c))
+        {
+            dest[j++] = ' ';
+        }
     }
-    dest[sz] = '\0';
+
+    dest[j] = '\0';
 }
+
 
 void tokenizerTokenize(char *text, TokenList *tokens)
 {
@@ -29,7 +45,6 @@ void tokenizerTokenize(char *text, TokenList *tokens)
         if (*ptr == '\0')
             break;
 
-        char *start = ptr;
         size_t len = 0;
 
         while (*ptr != ' ' && *ptr != '\0')

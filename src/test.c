@@ -7,11 +7,15 @@
 #include "../include/tokenizer.h"
 #include "../include/stopwords.h"
 #include "../include/embedding.h"  
+#include "../include/chunk.h"
+
 
 
 void testTokenize();
 void testBoW();
 void testStopwords();
+void testChunker();
+void testTFIDF();
 
 int main()
 {
@@ -82,9 +86,11 @@ int main()
     //
     //return 0;*/
     
-    testTokenize();
-    testBoW();
-    testStopwords();
+    //testTokenize();
+    //testBoW();
+    //testStopwords();
+    //testChunker();
+    testTFIDF();
     return 0;
 }
 
@@ -107,40 +113,191 @@ void testBoW() {
     Vocabulary vocab = {.size = 0};
     DocumentBoW doc;
     char tokens[3][MAX_WORD_LEN] = {"chat","dort","chat"};
-    buildBoW(&doc, tokens, 3, &vocab);
+    embeddingBuildBoW(&doc, tokens, 3, &vocab);
     for(int i=0; i<vocab.size; i++)
         printf("%s: %d\n", vocab.entries[i].word, vocab.entries[i].frequency);
 }
 
+
 void testStopwords() {
-    printf("\nTest tokenize 3\n\n");
+    printf("\nTest stopwords\n\n");
 
     char text[] = "À la cuisine, le chat dort dans le salon";
 
+    // Normalisation
     char normalized[200];
     tokenizerNormalizeText(normalized, text, strlen(text));
 
+    // Tokenisation
     TokenList tokens;
     tokenizerTokenize(normalized, &tokens);
 
+    // Lecture fichier stopwords
+    char *fileContent = ioOuvrirFichier("data/stopwords.txt", ioModeRead);
+    if (!fileContent) {
+        printf("Erreur : impossible de lire stopwords.txt\n");
+        return;
+    }
+
     char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
+    size_t stopWordCount = stopwordsLoadStopWords(fileContent, stopWords, MAX_STOPWORDS);
+    free(fileContent);
 
-    char* stpwords = ioOuvrirFichier("../data/stopwords.txt", ioModeRead);
-    //printf("fichier ouvert %s\n", stpwords);
-    size_t stopWordCount = stopwordsLoadStopWords(stpwords, stopWords, MAX_STOPWORDS);
+    printf("Stopwords chargés : %zu\n", stopWordCount);
 
+    // Filtrage
     TokenList filtered;
     filtered.count = 0;
-    for(int i = 0; i < tokens.count; i++) {
-        if(!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount)) {
+
+    for (int i = 0; i < tokens.count; i++) {
+        if (!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount)) {
+            strcpy(filtered.words[filtered.count++], tokens.words[i]);
+        }
+    }
+
+    // Affichage tokens filtrés
+    printf("Tokens après suppression des stopwords :\n");
+    for (int i = 0; i < filtered.count; i++) {
+        printf("%s\n", filtered.words[i]);
+    }
+}
+
+
+
+
+void testChunker() {
+    printf("\nTest chunker\n\n");
+
+    char text[] = "À la cuisine, le chat dort dans le salon";
+
+    // Normalisation
+    char normalized[200];
+    tokenizerNormalizeText(normalized, text, strlen(text));
+
+    // Tokenisation
+    TokenList tokens;
+    tokenizerTokenize(normalized, &tokens);
+
+    // Chargement stopwords
+    char *fileContent = ioOuvrirFichier("data/stopwords.txt", ioModeRead);
+    if (!fileContent) {
+        printf("Erreur : impossible de lire stopwords.txt\n");
+        return;
+    }
+
+    char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
+    size_t stopWordCount = stopwordsLoadStopWords(fileContent, stopWords, MAX_STOPWORDS);
+    free(fileContent);
+
+    // Filtrage stopwords
+    TokenList filtered;
+    filtered.count = 0;
+    for (int i = 0; i < tokens.count; i++) {
+        if (!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount)) {
             strcpy(filtered.words[filtered.count++], tokens.words[i]);
         }
     }
 
     printf("Tokens après suppression des stopwords (%zu stopwords chargés) :\n", stopWordCount);
-    for(int i = 0; i < filtered.count; i++) {
+    for (int i = 0; i < filtered.count; i++) {
         printf("%s\n", filtered.words[i]);
     }
-    
-    free(stpwords);
+
+    // Chunker sur tokens filtrés
+    char chunks[MAX_CHUNKS][MAX_CHUNK_LEN];
+    int chunkSize = 3;
+
+    int chunkCount = chunkBuildChunks(filtered.words, filtered.count, chunkSize, chunks);
+
+    printf("Chunks (%d):\n", chunkCount);
+    for (int i = 0; i < chunkCount; i++) {
+        printf("%s\n", chunks[i]);
+    }
+}
+
+void testTFIDF() {
+    printf("Test TF-IDF\n\n");
+
+    char text[] = "À la cuisine, le chat dort dans le salon";
+
+    // Normalisation
+    char normalized[512];
+    tokenizerNormalizeText(normalized, text, strlen(text));
+
+    // Tokenisation
+    TokenList tokens;
+    tokenizerTokenize(normalized, &tokens);
+
+    // Stopwords
+    char *fileContent = ioOuvrirFichier("data/stopwords.txt", ioModeRead);
+    if (!fileContent) {
+        printf("Erreur stopwords\n");
+        return;
+    }
+    char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
+    size_t stopWordCount = stopwordsLoadStopWords(fileContent, stopWords, MAX_STOPWORDS);
+    free(fileContent);
+
+    // Filtrage stopwords
+    TokenList filtered;
+    filtered.count = 0;
+    for (int i = 0; i < tokens.count; i++)
+        if (!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount))
+            strcpy(filtered.words[filtered.count++], tokens.words[i]);
+
+    // Chunking
+    int chunkSize = 2;
+    printf("Longueur des chunks: %d\n", chunkSize);
+    int chunkCount = (filtered.count - chunkSize + 1 > 0) ? filtered.count - chunkSize + 1 : 0;
+
+    TokenList *chunkTokens = malloc(sizeof(TokenList) * chunkCount);
+    for (int i = 0; i < chunkCount; i++) {
+        chunkTokens[i].count = 0;
+        for (int j = 0; j < chunkSize; j++)
+            strcpy(chunkTokens[i].words[chunkTokens[i].count++], filtered.words[i + j]);
+    }
+
+    // Vocabulaire TF-IDF
+    TFIDFVocabulary tfvocab;
+    int vocabSize = embeddingBuildTFIDFVocab(chunkTokens, chunkCount, &tfvocab);
+    printf("Vocabulaire (%d mots) :\n", vocabSize);
+    for (int i = 0; i < tfvocab.size; i++)
+        printf("%s ", tfvocab.entries[i].word);
+    printf("\n");
+
+    // IDF
+    double idf[MAX_VOCAB_SIZE] = {0};
+    embeddingComputeIDF(chunkTokens, chunkCount, &tfvocab, idf);
+
+    // Calculer tous les vecteurs TF-IDF et les stocker
+    ChunkVector *chunkVectors = malloc(sizeof(ChunkVector) * chunkCount);
+    for (int i = 0; i < chunkCount; i++)
+        embeddingBuildChunkVector(&chunkTokens[i], &tfvocab, idf, &chunkVectors[i]);
+
+    // Affichage TF-IDF
+    printf("\nVecteurs TF-IDF :\n");
+    for (int i = 0; i < chunkCount; i++) {
+        printf("Chunk %d : ", i);
+        for (int j = 0; j < chunkVectors[i].length; j++)
+            if (chunkVectors[i].values[j] > 0.0)
+                printf("%s=%.2f ", tfvocab.entries[j].word, chunkVectors[i].values[j]);
+        printf("\n");
+    }
+
+    // Similitude cosinus entre premier et deuxième chunks
+    if (chunkCount >= 2) {
+        double sim = embeddingCosineSimilarity(&chunkVectors[0], &chunkVectors[1]);
+        printf("\nSimilitude cosinus entre chunk 0 et chunk 1 : %.4f\n", sim);
+    }
+
+    // Trouver le chunk le plus proche de chaque chunk
+    for (int i = 0; i < chunkCount; i++) {
+        double sim;
+        int nearest = embeddingFindMostSimilarChunk(&chunkVectors[i], chunkVectors, chunkCount, &sim);
+        printf("Chunk %d est le plus proche de Chunk %d (sim=%.4f)\n", i, nearest, sim);
+    }
+
+    // Libération
+    free(chunkTokens);
+    free(chunkVectors);
 }

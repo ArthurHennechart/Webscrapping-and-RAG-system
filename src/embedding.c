@@ -1,12 +1,12 @@
 #include "../include/embedding.h"
 #include <string.h>
+#include <math.h>
 
-int addOrGetWordId(Vocabulary *vocab, const char *word)
+// BoW
+int embeddingAddOrGetWordId(Vocabulary *vocab, const char *word)
 {
-    for (int i = 0; i < vocab->size; i++)
-    {
-        if (strcmp(vocab->entries[i].word, word) == 0)
-        {
+    for (int i = 0; i < vocab->size; i++) {
+        if (strcmp(vocab->entries[i].word, word) == 0) {
             vocab->entries[i].frequency++;
             return vocab->entries[i].id;
         }
@@ -20,20 +20,154 @@ int addOrGetWordId(Vocabulary *vocab, const char *word)
     vocab->entries[vocab->size].id = id;
     vocab->entries[vocab->size].frequency = 1;
     vocab->size++;
-
     return id;
 }
 
-void buildBoW(DocumentBoW *doc, char tokens[][MAX_WORD_LEN],
-              int tokenCount, Vocabulary *vocab)
+void embeddingBuildBoW(DocumentBoW *doc, char tokens[][MAX_WORD_LEN], int tokenCount, Vocabulary *vocab)
 {
     for (int i = 0; i < MAX_VOCAB_SIZE; i++)
         doc->wordCounts[i] = 0;
 
-    for (int i = 0; i < tokenCount; i++)
-    {
-        int id = addOrGetWordId(vocab, tokens[i]);
+    for (int i = 0; i < tokenCount; i++) {
+        int id = embeddingAddOrGetWordId(vocab, tokens[i]);
         if (id != -1)
             doc->wordCounts[id]++;
     }
+}
+
+// TF-IDF
+int embeddingBuildTFIDFVocab(TokenList chunks[], int chunkCount, TFIDFVocabulary *vocab)
+{
+    vocab->size = 0;
+
+    for (int i = 0; i < chunkCount; i++) {
+        TokenList *tokens = &chunks[i];
+        for (int j = 0; j < tokens->count; j++) {
+            char *word = tokens->words[j];
+            int found = -1;
+            for (int k = 0; k < vocab->size; k++) {
+                if (strcmp(vocab->entries[k].word, word) == 0) {
+                    found = k;
+                    break;
+                }
+            }
+
+            if (found == -1 && vocab->size < MAX_VOCAB_SIZE) {
+                strcpy(vocab->entries[vocab->size].word, word);
+                vocab->entries[vocab->size].docCount = 1;
+                vocab->size++;
+            } else if (found != -1) {
+                int alreadyCounted = 0;
+                for (int k2 = 0; k2 < i; k2++) {
+                    TokenList *prev = &chunks[k2];
+                    for (int w = 0; w < prev->count; w++) {
+                        if (strcmp(prev->words[w], word) == 0) {
+                            alreadyCounted = 1;
+                            break;
+                        }
+                    }
+                    if (alreadyCounted) break;
+                }
+                if (!alreadyCounted)
+                    vocab->entries[found].docCount++;
+            }
+        }
+    }
+    return vocab->size;
+}
+
+void embeddingComputeTF(TokenList *chunk, TFIDFVocabulary *vocab, double tf[])
+{
+    for (int i = 0; i < vocab->size; i++)
+        tf[i] = 0.0;
+
+    for (int i = 0; i < chunk->count; i++) {
+        for (int j = 0; j < vocab->size; j++) {
+            if (strcmp(chunk->words[i], vocab->entries[j].word) == 0)
+                tf[j] += 1.0;
+        }
+    }
+
+    if (chunk->count > 0) {
+        for (int i = 0; i < vocab->size; i++)
+            tf[i] /= chunk->count;
+    }
+}
+
+void embeddingComputeIDF(TokenList chunks[], int chunkCount, TFIDFVocabulary *vocab, double idf[])
+{
+    for (int i = 0; i < vocab->size; i++)
+    {
+        int df = 0;
+
+        for (int j = 0; j < chunkCount; j++)
+        {
+            TokenList *chunk = &chunks[j];
+
+            for (int k = 0; k < chunk->count; k++)
+            {
+                if (strcmp(chunk->words[k], vocab->entries[i].word) == 0)
+                {
+                    df++;
+                    break; // un mot compté une fois par chunk
+                }
+            }
+        }
+
+        // IDF toujours positif
+        idf[i] = log(1.0 + (double)chunkCount / (double)df);
+    }
+}
+
+
+void embeddingBuildChunkVector(TokenList *chunk, TFIDFVocabulary *vocab, double idf[], ChunkVector *vec)
+{
+    vec->length = vocab->size;
+    double tf[MAX_VOCAB_SIZE];
+    embeddingComputeTF(chunk, vocab, tf);
+    for (int i = 0; i < vocab->size; i++)
+        vec->values[i] = tf[i] * idf[i];
+}
+
+// Exploitation des vecteurs
+
+double embeddingCosineSimilarity(ChunkVector *vec1, ChunkVector *vec2)
+{
+    double dot = 0.0;
+    double norm1 = 0.0;
+    double norm2 = 0.0;
+
+    for (int i = 0; i < vec1->length; i++)
+    {
+        dot += vec1->values[i] * vec2->values[i];
+        norm1 += vec1->values[i] * vec1->values[i];
+        norm2 += vec2->values[i] * vec2->values[i];
+    }
+
+    if (norm1 == 0.0 || norm2 == 0.0)
+        return 0.0;
+
+    return  dot / (sqrt(norm1) * sqrt(norm2));
+}
+
+int embeddingFindMostSimilarChunk(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, double *similarity)
+{
+    int bestIndex = -1;
+    double bestSim = -1.0;
+
+    for (int i = 0; i < chunkCount; i++)
+    {
+        // ne pas comparer avec lui-même
+        if (&chunkVectors[i] == target) continue;
+
+        double sim = embeddingCosineSimilarity(target, &chunkVectors[i]);
+        if (sim > bestSim)
+        {
+            bestSim = sim;
+            bestIndex = i;
+        }
+    }
+
+    if (similarity) *similarity = bestSim;
+    return bestIndex;
 }
