@@ -1,24 +1,32 @@
+TARGET = test
+
 CC = gcc
-LDFLAGS = -lm -Wall -g -Wextra
+CFLAGS = -Wall -Wextra -Werror -Iinclude
+LDFLAGS = -lm
 
+SRC_DIR = src
+OBJ_DIR = build
+BIN_DIR = bin
 
-SOURCES = src/parser.c src/io.c src/test.c src/stopwords.c src/embedding.c src/tokenizer.c
-OBJECTS = $(SOURCES:.c=.o)
-TARGET = src/test
+SRC = $(wildcard $(SRC_DIR)/*.c)
+OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
-all: $(TARGET)
+all: $(BIN_DIR)/$(TARGET)
 
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+$(BIN_DIR)/$(TARGET): $(OBJ)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(OBJ) -o $@ $(LDFLAGS)
 
-
-%.o: %.c
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
-	
+
 clean:
-	rm -f $(OBJECTS) 
+	rm -rf $(OBJ_DIR)
 
-run: $(TARGET)
-	cd src && ./test
+fclean: clean
+	rm -rf $(BIN_DIR)
 
-.PHONY: all clean run
+re: fclean all
+
+.PHONY: all clean fclean re

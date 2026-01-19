@@ -2,6 +2,10 @@
 #include "../include/tokenizer.h"
 #include "../include/stopwords.h"
 #include "../include/embedding.h"
+#include "../include/chunk.h"
+#include "../include/parser.h"
+#include "../include/types.h"
+#include "../include/io.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -9,7 +13,7 @@ int main()
 {
     // Charger stopwords
     char stopWords[MAX_STOPWORDS][MAX_WORD_LEN];
-    size_t stopWordCount = loadStopWords("data/stopwords.txt",
+    size_t stopWordCount = stopwordsLoadStopWords("data/stopwords.txt",
                                          stopWords,
                                          MAX_STOPWORDS);
 
@@ -22,15 +26,15 @@ int main()
     // Texte exemple (temporaire)
     char text[] = "Les ingénieurs de Telecom Physique développent des projets en C";
     TokenList tokens;
-    tokenize(text, &tokens);
+    tokenizerTokenize(text, &tokens);
 
     // Supprimer les stopwords
     TokenList filtered;
     filtered.count = 0;
     for (int i = 0; i < tokens.count; i++)
     {
-        if (!isStopWord(tokens.words[i], stopWords, stopWordCount))
-        {
+        if (!stopwordsIsStopWord(tokens.words[i], stopWords, stopWordCount))
+        {   
             strcpy(filtered.words[filtered.count++], tokens.words[i]);
         }
     }
@@ -38,7 +42,7 @@ int main()
     // Créer vocabulaire et BoW
     Vocabulary vocab = {.size = 0};
     DocumentBoW doc;
-    buildBoW(&doc, filtered.words, filtered.count, &vocab);
+    embeddingBuildBoW(&doc, filtered.words, filtered.count, &vocab);
 
     // Affichage
     printf("Vocabulaire :\n");
