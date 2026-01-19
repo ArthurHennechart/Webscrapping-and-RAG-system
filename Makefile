@@ -1,14 +1,14 @@
 TARGET = test
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -Iinclude
+CFLAGS = -Wall -Wextra -Werror -Iinclude -g
 LDFLAGS = -lm
 
 SRC_DIR = src
 OBJ_DIR = build
 BIN_DIR = bin
 
-SRC = $(wildcard $(SRC_DIR)/*.c)
+SRC = $(filter-out src/main.c, $(wildcard $(SRC_DIR)/*.c))
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 all: $(BIN_DIR)/$(TARGET)

@@ -61,7 +61,7 @@ char parserRelCharAt(Parser* p, size_t n)
 
 char parserCharAt(Parser* p, size_t i)
 {
-    if (i < 0 || i > p->data.len)
+    if (i > p->data.len)
         return PARSER_ERROR_INVALID_ARGUMENT;
 
    return p->data.contenu[i]; 
@@ -199,9 +199,10 @@ int parserParseBaliseFermante(Parser* p)
         parserAdvance(p, 1);
     }
 
-    bool parent_inline = true;
+    //bool parent_inline = true;
     LIST_POP(p->data.balisePile, last, ParserBalise); 
-    
+    last->isInline = last->isInline + 0; // pour eviter les erreurs de compilation
+
     if (p->data.balisePile.size > 0)
     {
         LIST_TAIL(p->data.balisePile, beforelast, ParserBalise);
@@ -209,7 +210,7 @@ int parserParseBaliseFermante(Parser* p)
         {   
             //printf("\navant dernier de %s = %s\n", tail->nom , beforelast->nom);
             //printf("buf = %s\n\n", p->data.textbuf);
-            parent_inline = false;
+            //parent_inline = false;
         }
         //else
         //{
