@@ -29,12 +29,6 @@ struct ParserText
     size_t size;
 };
 
-struct ParserBaliseInfo
-{ 
-    ParserBaliseCloseType closeType;
-    ParserBaliseInlineType inlineType;
-};
-
 struct ParserBalise
 {
     char* nom;
@@ -43,7 +37,6 @@ struct ParserBalise
     bool isInline;
 
     ParserText contenu;
-    ParserBaliseList* sousBalises;
 };
 
 LIST(ParserTextList, ParserText, size_t totalTextLen);

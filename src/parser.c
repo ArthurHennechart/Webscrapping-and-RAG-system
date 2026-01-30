@@ -389,3 +389,38 @@ int parserCreate(Parser* p, const char* data)
     //printf("Parser succes\n");
     return PARSER_SUCCESS;
 }
+
+int parserFree(Parser* p)
+{
+    if (!p)
+        return PARSER_ERROR_INVALID_POINTER;
+
+    for (size_t i = 0; i < p->textList.size; i += 1)
+    {
+        if (p->textList.contenu[i].contenu)
+            free(p->textList.contenu[i].contenu);   
+    }
+
+    if (p->textList.contenu)
+        free(p->textList.contenu);
+    for (size_t i = 0; i < p->baliseList.size; i += 1)
+    {
+        if (p->baliseList.contenu[i].nom)
+            free(p->baliseList.contenu[i].nom);   
+    }
+    if (p->baliseList.contenu)
+        free(p->baliseList.contenu);
+    
+    for (size_t i = 0; i < p->data.balisePile.size; i += 1)
+    {
+        if (p->data.balisePile.contenu[i].nom)
+            free(p->data.balisePile.contenu[i].nom);   
+    }
+    if (p->data.balisePile.contenu)
+        free(p->data.balisePile.contenu);
+
+    //if (p->data.currentBalise.nom)
+    //    free(p->data.currentBalise.nom);
+
+    return PARSER_SUCCESS;
+}

@@ -1,3 +1,3 @@
 #!/bin/sh
 
-clear; ./test
+clear; ./../bin/test
