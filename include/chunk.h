@@ -10,4 +10,6 @@ int chunkBuildChunks(char tokens[][MAX_WORD_LEN], int tokenCount, int chunkSize,
 
 char **chunkBuildChunksDyn(TokenList *tokens, int chunkSize, int *chunkCountOut);
 
+TokenList *chunkBuildChunksWithOverlap(TokenList *tokens, int chunkSize, int overlap, int *chunkCountOut);
+
 #endif

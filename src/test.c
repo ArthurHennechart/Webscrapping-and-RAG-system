@@ -16,24 +16,24 @@ void testBoW();
 void testStopwords();
 void testChunker();
 void testTFIDF();
+void testChunkingWithOverlap();
+void testTopKSimilarity();
 
-int main()
+int main_test()
 {
    
     //char* t;
     //t = ioOuvrirFichier("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
-    
-<<<<<<< HEAD
-    Parser p;
-    if (parserCreate(&p, t) != PARSER_SUCCESS)
-    {
-        printf("oops\n");
-        return 0;
-    }
-    printf("total text len = %lu\n", p.textList.totalTextLen);
-    ioEcrireParser("parsed.html", p);
-    free(t);
-=======
+    //
+    //Parser p;
+    //if (parserCreate(&p, t) != PARSER_SUCCESS)
+    //{
+    //    printf("oops\n");
+    //    return 0;
+    //}
+    //printf("total text len = %lu\n", p.textList.totalTextLen);
+    //ioEcrireParser("parsed.html", p);
+    //free(t);
     //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
     
     //Parser p={0};
@@ -96,13 +96,17 @@ int main()
     //free(p.textList.contenu);
     //
     //return 0;*/
->>>>>>> f275805 (ajout quelques modifs)
     
-    testTFIDF();
+    //testTFIDF();
   
-    printf("test complet\n");
-    parserFree(&p);
-
+    //printf("test complet\n");
+    //parserFree(&p);
+    
+    //printf("=== Tests des nouvelles fonctionnalités ===\n\n");
+    
+    //testChunkingWithOverlap();
+    //printf("\n");
+    //testTopKSimilarity();
     return 0;
 }
 
@@ -317,4 +321,215 @@ void testTFIDF() {
     // Libération
     free(chunkTokens);
     free(chunkVectors);
+}
+
+void testChunkingWithOverlap()
+{
+    printf("TEST 1: Chunking avec overlap\n");
+    printf("================================\n\n");
+    
+    // Créer une liste de tokens de test
+    TokenList tokens;
+    tokens.count = 10;
+    
+    // Tokens: ["mot1", "mot2", "mot3", ..., "mot10"]
+    for (int i = 0; i < tokens.count; i++) {
+        sprintf(tokens.words[i], "mot%d", i + 1);
+    }
+    
+    printf("Tokens originaux (%d tokens):\n", tokens.count);
+    for (int i = 0; i < tokens.count; i++) {
+        printf("%s ", tokens.words[i]);
+    }
+    printf("\n\n");
+    
+    // Test 1: chunkSize=4, overlap=2
+    printf("Configuration 1: chunkSize=4, overlap=2\n");
+    printf("(Chaque chunk a 4 mots, 2 mots en commun avec le suivant)\n");
+    
+    int chunkCount1;
+    TokenList *chunks1 = chunkBuildChunksWithOverlap(&tokens, 4, 2, &chunkCount1);
+    
+    if (chunks1) {
+        printf("Nombre de chunks créés: %d\n", chunkCount1);
+        for (int i = 0; i < chunkCount1; i++) {
+            printf("  Chunk %d (%d mots): ", i, chunks1[i].count);
+            for (int j = 0; j < chunks1[i].count; j++) {
+                printf("%s ", chunks1[i].words[j]);
+            }
+            printf("\n");
+        }
+        free(chunks1);
+    }
+    
+    printf("\n");
+    
+    // Test 2: chunkSize=5, overlap=3
+    printf("Configuration 2: chunkSize=5, overlap=3\n");
+    printf("(Chaque chunk a 5 mots, 3 mots en commun avec le suivant)\n");
+    
+    int chunkCount2;
+    TokenList *chunks2 = chunkBuildChunksWithOverlap(&tokens, 5, 3, &chunkCount2);
+    
+    if (chunks2) {
+        printf("Nombre de chunks créés: %d\n", chunkCount2);
+        for (int i = 0; i < chunkCount2; i++) {
+            printf("  Chunk %d (%d mots): ", i, chunks2[i].count);
+            for (int j = 0; j < chunks2[i].count; j++) {
+                printf("%s ", chunks2[i].words[j]);
+            }
+            printf("\n");
+        }
+        free(chunks2);
+    }
+    
+    printf("\n");
+    
+    // Test 3: chunkSize=3, overlap=1 (fenêtre glissante classique)
+    printf("Configuration 3: chunkSize=3, overlap=1\n");
+    printf("(Fenêtre glissante avec 1 mot de chevauchement)\n");
+    
+    int chunkCount3;
+    TokenList *chunks3 = chunkBuildChunksWithOverlap(&tokens, 3, 1, &chunkCount3);
+    
+    if (chunks3) {
+        printf("Nombre de chunks créés: %d\n", chunkCount3);
+        for (int i = 0; i < chunkCount3; i++) {
+            printf("  Chunk %d (%d mots): ", i, chunks3[i].count);
+            for (int j = 0; j < chunks3[i].count; j++) {
+                printf("%s ", chunks3[i].words[j]);
+            }
+            printf("\n");
+        }
+        free(chunks3);
+    }
+}
+
+void testTopKSimilarity()
+{
+    printf("TEST 2: Top-K résultats les plus similaires\n");
+    printf("============================================\n\n");
+    
+    // Créer des chunks de test avec des mots différents
+    int numChunks = 6;
+    TokenList *chunks = (TokenList *)malloc(sizeof(TokenList) * numChunks);
+    
+    // Chunk 0: "chat dort maison"
+    chunks[0].count = 3;
+    strcpy(chunks[0].words[0], "chat");
+    strcpy(chunks[0].words[1], "dort");
+    strcpy(chunks[0].words[2], "maison");
+    
+    // Chunk 1: "chat joue jardin" (similaire à 0: a "chat")
+    chunks[1].count = 3;
+    strcpy(chunks[1].words[0], "chat");
+    strcpy(chunks[1].words[1], "joue");
+    strcpy(chunks[1].words[2], "jardin");
+    
+    // Chunk 2: "chien dort niche" (similaire à 0: a "dort")
+    chunks[2].count = 3;
+    strcpy(chunks[2].words[0], "chien");
+    strcpy(chunks[2].words[1], "dort");
+    strcpy(chunks[2].words[2], "niche");
+    
+    // Chunk 3: "oiseau vole ciel" (différent)
+    chunks[3].count = 3;
+    strcpy(chunks[3].words[0], "oiseau");
+    strcpy(chunks[3].words[1], "vole");
+    strcpy(chunks[3].words[2], "ciel");
+    
+    // Chunk 4: "chat dort confortable" (très similaire à 0: a "chat" et "dort")
+    chunks[4].count = 3;
+    strcpy(chunks[4].words[0], "chat");
+    strcpy(chunks[4].words[1], "dort");
+    strcpy(chunks[4].words[2], "confortable");
+    
+    // Chunk 5: "maison grande belle" (similaire à 0: a "maison")
+    chunks[5].count = 3;
+    strcpy(chunks[5].words[0], "maison");
+    strcpy(chunks[5].words[1], "grande");
+    strcpy(chunks[5].words[2], "belle");
+    
+    printf("Chunks de test:\n");
+    for (int i = 0; i < numChunks; i++) {
+        printf("  Chunk %d: ", i);
+        for (int j = 0; j < chunks[i].count; j++) {
+            printf("%s ", chunks[i].words[j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+    
+    // Construire le vocabulaire TF-IDF
+    TFIDFVocabulary vocab;
+    embeddingBuildTFIDFVocab(chunks, numChunks, &vocab);
+    
+    printf("Vocabulaire construit: %d mots uniques\n\n", vocab.size);
+    
+    // Calculer IDF
+    double idf[MAX_VOCAB_SIZE];
+    embeddingComputeIDF(chunks, numChunks, &vocab, idf);
+    
+    // Créer les vecteurs TF-IDF pour tous les chunks
+    ChunkVector *vectors = (ChunkVector *)malloc(sizeof(ChunkVector) * numChunks);
+    for (int i = 0; i < numChunks; i++) {
+        embeddingBuildChunkVector(&chunks[i], &vocab, idf, &vectors[i]);
+    }
+    
+    // Test: trouver les 3 chunks les plus similaires au chunk 0
+    printf("Recherche des 3 chunks les plus similaires au Chunk 0 (\"chat dort maison\")\n");
+    printf("(en excluant le chunk 0 lui-même)\n\n");
+    
+    int k = 3;
+    SimilarityResult *results = (SimilarityResult *)malloc(sizeof(SimilarityResult) * k);
+    
+    int resultCount = embeddingFindTopKSimilarChunksExcludeSelf(&vectors[0], vectors, numChunks, k, results);
+    
+    printf("Top-%d résultats:\n", resultCount);
+    for (int i = 0; i < resultCount; i++) {
+        int chunkIdx = results[i].chunkIndex;
+        double sim = results[i].similarity;
+        
+        printf("  %d. Chunk %d (similarité: %.4f): ", i + 1, chunkIdx, sim);
+        for (int j = 0; j < chunks[chunkIdx].count; j++) {
+            printf("%s ", chunks[chunkIdx].words[j]);
+        }
+        printf("\n");
+    }
+    
+    printf("\n");
+    
+    // Test 2: Créer une requête et trouver les chunks les plus pertinents
+    printf("Test avec une requête: \"chat maison\"\n\n");
+    
+    TokenList query;
+    query.count = 2;
+    strcpy(query.words[0], "chat");
+    strcpy(query.words[1], "maison");
+    
+    ChunkVector queryVector;
+    embeddingBuildChunkVector(&query, &vocab, idf, &queryVector);
+    
+    int k2 = 5;
+    SimilarityResult *results2 = (SimilarityResult *)malloc(sizeof(SimilarityResult) * k2);
+    
+    int resultCount2 = embeddingFindTopKSimilarChunks(&queryVector, vectors, numChunks, k2, results2);
+    
+    printf("Top-%d chunks pour la requête \"chat maison\":\n", resultCount2);
+    for (int i = 0; i < resultCount2; i++) {
+        int chunkIdx = results2[i].chunkIndex;
+        double sim = results2[i].similarity;
+        
+        printf("  %d. Chunk %d (similarité: %.4f): ", i + 1, chunkIdx, sim);
+        for (int j = 0; j < chunks[chunkIdx].count; j++) {
+            printf("%s ", chunks[chunkIdx].words[j]);
+        }
+        printf("\n");
+    }
+    
+    // Nettoyage
+    free(chunks);
+    free(vectors);
+    free(results);
+    free(results2);
 }

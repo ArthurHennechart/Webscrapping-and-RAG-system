@@ -55,4 +55,14 @@ double embeddingCosineSimilarity(ChunkVector *vec1, ChunkVector *vec2);
 
 int embeddingFindMostSimilarChunk(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, double *similarity);
 
+typedef struct {
+    int chunkIndex;      // Indice du chunk dans le tableau original
+    double similarity;   // Score de similarité (cosinus)
+} SimilarityResult;
+
+
+int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results);
+
+int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results);
+
 #endif

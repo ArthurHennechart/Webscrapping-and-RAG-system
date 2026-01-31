@@ -173,3 +173,19 @@ int ioConcatText(const char *src, Parser p)
     free(buffer);
     return r;
 }
+
+int ioExportSimplifiedHTML(Parser p, const char *output) {
+    FILE *f = fopen(output, "w");
+    if (!f) return 0;
+
+    fprintf(f, "<html><body>\n");
+    for (size_t i = 0; i < p.textList.size; i++) {
+        if (p.textList.contenu[i].contenu) {
+            fprintf(f, "<p>%s</p>\n", p.textList.contenu[i].contenu);
+        }
+    }
+    fprintf(f, "</body></html>\n");
+
+    fclose(f);
+    return 1;
+}

@@ -1,2 +1,0 @@
-Ceci est un test d'ecriture dans un fichier.
-Deuxieme ligne.

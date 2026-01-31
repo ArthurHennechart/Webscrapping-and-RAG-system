@@ -70,3 +70,85 @@ char **chunkBuildChunksDyn(TokenList *tokens, int chunkSize, int *chunkCountOut)
     *chunkCountOut = totalChunks;
     return chunks;
 }
+
+TokenList *chunkBuildChunksWithOverlap(TokenList *tokens, int chunkSize, int overlap, int *chunkCountOut)
+{
+    //contrôle des paramètres
+    if (!tokens || !chunkCountOut || chunkSize <= 0 || overlap < 0 || overlap >= chunkSize) {
+        if (chunkCountOut) *chunkCountOut = 0;
+        return NULL;
+    }
+
+    // Calculer le nombre de chunks
+    // step = nombre de tokens d'avancement entre chaque chunk
+    int step = chunkSize - overlap;
+    
+    if (step <= 0) {
+        *chunkCountOut = 0;
+        return NULL;
+    }
+
+    // Nombre de chunks possibles
+    int totalChunks = 0;
+    int currentPos = 0;
+    
+    while (currentPos + chunkSize <= tokens->count) {
+        totalChunks++;
+        currentPos += step;
+    }
+    
+    // Si on a des tokens restants, on peut créer un dernier chunk
+    if (currentPos < tokens->count && totalChunks > 0) {
+        totalChunks++;
+    }
+    
+    if (totalChunks == 0) {
+        // Pas assez de tokens pour former un chunk
+        if (tokens->count > 0) {
+            totalChunks = 1; // On crée quand même un chunk avec ce qu'on a
+        } else {
+            *chunkCountOut = 0;
+            return NULL;
+        }
+    }
+
+    // Allouer le tableau de chunks
+    TokenList *chunks = (TokenList *)malloc(sizeof(TokenList) * totalChunks);
+    if (!chunks) {
+        *chunkCountOut = 0;
+        return NULL;
+    }
+
+    // Créer les chunks
+    int chunkIdx = 0;
+    currentPos = 0;
+
+    while (chunkIdx < totalChunks) {
+        chunks[chunkIdx].count = 0;
+        
+        // Remplir le chunk courant
+        for (int i = 0; i < chunkSize && (currentPos + i) < tokens->count; i++) {
+            strcpy(chunks[chunkIdx].words[chunks[chunkIdx].count], 
+                   tokens->words[currentPos + i]);
+            chunks[chunkIdx].count++;
+        }
+        
+        chunkIdx++;
+        currentPos += step;
+        
+        // Si on est au dernier chunk potentiel et qu'il reste des tokens
+        if (chunkIdx == totalChunks - 1 && currentPos < tokens->count && 
+            currentPos + chunkSize > tokens->count) {
+            // Le dernier chunk prend tous les tokens restants
+            continue;
+        }
+        
+        // Arrêter si on ne peut plus former de chunk complet
+        if (currentPos + chunkSize > tokens->count && chunkIdx < totalChunks) {
+            break;
+        }
+    }
+
+    *chunkCountOut = chunkIdx;
+    return chunks;
+}

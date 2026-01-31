@@ -1,6 +1,7 @@
 #include "../include/embedding.h"
 #include <string.h>
 #include <math.h>
+#include <stdlib.h>
 
 // BoW
 int embeddingAddOrGetWordId(Vocabulary *vocab, const char *word)
@@ -170,4 +171,87 @@ int embeddingFindMostSimilarChunk(ChunkVector *target, ChunkVector chunkVectors[
 
     if (similarity) *similarity = bestSim;
     return bestIndex;
+}
+
+
+// Fonction utilitaire pour comparer deux SimilarityResult (pour qsort)
+static int embeddingCompareResults(const void *a, const void *b)
+{
+    SimilarityResult *resA = (SimilarityResult *)a;
+    SimilarityResult *resB = (SimilarityResult *)b;
+    
+    // Tri décroissant par similarité
+    if (resB->similarity > resA->similarity) return 1;
+    if (resB->similarity < resA->similarity) return -1;
+    return 0;
+}
+
+int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results)
+{
+    if (!target || !chunkVectors || !results || k <= 0 || chunkCount <= 0) {
+        return 0;
+    }
+
+    // Allouer un tableau temporaire pour stocker toutes les similarités
+    SimilarityResult *allResults = (SimilarityResult *)malloc(sizeof(SimilarityResult) * chunkCount);
+    if (!allResults) {
+        return 0;
+    }
+
+    // Calculer la similarité avec tous les chunks
+    for (int i = 0; i < chunkCount; i++) {
+        allResults[i].chunkIndex = i;
+        allResults[i].similarity = embeddingCosineSimilarity(target, &chunkVectors[i]);
+    }
+
+    // Trier par similarité décroissante
+    qsort(allResults, chunkCount, sizeof(SimilarityResult), embeddingCompareResults);
+
+    // Copier les K meilleurs résultats
+    int resultCount = (k < chunkCount) ? k : chunkCount;
+    for (int i = 0; i < resultCount; i++) {
+        results[i] = allResults[i];
+    }
+
+    free(allResults);
+    return resultCount;
+}
+
+int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results)
+{
+    if (!target || !chunkVectors || !results || k <= 0 || chunkCount <= 0) {
+        return 0;
+    }
+
+    // Allouer un tableau temporaire pour stocker toutes les similarités
+    SimilarityResult *allResults = (SimilarityResult *)malloc(sizeof(SimilarityResult) * chunkCount);
+    if (!allResults) {
+        return 0;
+    }
+
+    int validCount = 0;
+
+    // Calculer la similarité avec tous les chunks sauf lui-même
+    for (int i = 0; i < chunkCount; i++) {
+        // Exclure si c'est le même chunk (même adresse mémoire)
+        if (&chunkVectors[i] == target) {
+            continue;
+        }
+
+        allResults[validCount].chunkIndex = i;
+        allResults[validCount].similarity = embeddingCosineSimilarity(target, &chunkVectors[i]);
+        validCount++;
+    }
+
+    // Trier par similarité décroissante
+    qsort(allResults, validCount, sizeof(SimilarityResult), embeddingCompareResults);
+
+    // Copier les K meilleurs résultats
+    int resultCount = (k < validCount) ? k : validCount;
+    for (int i = 0; i < resultCount; i++) {
+        results[i] = allResults[i];
+    }
+
+    free(allResults);
+    return resultCount;
 }
