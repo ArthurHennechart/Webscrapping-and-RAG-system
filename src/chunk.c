@@ -4,6 +4,7 @@
 #include <string.h>
 
 int chunkBuildChunks(char tokens[][MAX_WORD_LEN], int tokenCount, int chunkSize, char chunks[][MAX_CHUNK_LEN])
+/* Crée une liste de chunks à partir d'une liste de tokens */
 {
     int chunkCount = 0;
 
@@ -31,7 +32,9 @@ int chunkBuildChunks(char tokens[][MAX_WORD_LEN], int tokenCount, int chunkSize,
     return chunkCount;
 }
 
-char **chunkBuildChunksDyn(TokenList *tokens, int chunkSize, int *chunkCountOut) {
+char **chunkBuildChunksDyn(TokenList *tokens, int chunkSize, int *chunkCountOut) 
+/* Crée une liste de chunks à partir d'une liste de tokens (de manière dynamique pour résoudre des bugs) */
+{
     if (!tokens || chunkSize <= 0) {
         *chunkCountOut = 0;
         return NULL;

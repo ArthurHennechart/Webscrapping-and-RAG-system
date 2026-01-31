@@ -20,9 +20,10 @@ void testTFIDF();
 int main()
 {
    
-    char* t;
-    t = ioOuvrirFichier("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
+    //char* t;
+    //t = ioOuvrirFichier("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
     
+<<<<<<< HEAD
     Parser p;
     if (parserCreate(&p, t) != PARSER_SUCCESS)
     {
@@ -32,6 +33,70 @@ int main()
     printf("total text len = %lu\n", p.textList.totalTextLen);
     ioEcrireParser("parsed.html", p);
     free(t);
+=======
+    //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
+    
+    //Parser p={0};
+    //p.textList.capacity = 3;
+    //p.textList.size = 2;
+    //p.textList.contenu = malloc(3 * sizeof(parserText));
+    //p.textList.contenu[0].contenu = "Premier texte.\n";
+    //p.textList.contenu[0].size = strlen("Premier texte.\n");
+    //p.textList.contenu[1].contenu = "Deuxieme texte."; 
+    //p.textList.contenu[1].size = strlen("Deuxieme texte.");
+    //p.textList.totalTextLen = p.textList.contenu[0].size + p.textList.contenu[1].size;
+    //parserCreate(&p, t); 
+    
+    //free(t);
+    //ioEcrireParser("parser_output.txt", p);
+
+
+   // Parser p;
+   // p.textList.size = 3;
+   // p.textList.totalTextLen = 0;
+
+   // p.textList.contenu = malloc(sizeof(ParserText) * p.textList.size);
+
+
+   // p.textList.contenu[0].contenu = strdup("Bonjour;");
+   // p.textList.contenu[0].size = strlen(p.textList.contenu[0].contenu);
+
+
+   // p.textList.contenu[1].contenu = strdup("Ceci est un test\navec retour ligne");
+   // p.textList.contenu[1].size = strlen(p.textList.contenu[1].contenu);
+
+
+   // p.textList.contenu[2].contenu = strdup("Dernière ligne");
+   // p.textList.contenu[2].size = strlen(p.textList.contenu[2].contenu);
+
+
+   // p.textList.totalTextLen =
+   //     p.textList.contenu[0].size +
+   //     p.textList.contenu[1].size +
+   //     p.textList.contenu[2].size;
+
+    //Parser p;
+    //if (parserCreate(&p, t) != PARSER_SUCCESS)
+    //{
+    //    printf("oops\n");
+    //    return 0;
+    //}
+    //printf("total text len = %lu\n", p.textList.totalTextLen);
+    //ioEcrireParser("parsed.html", p);
+    //free(t);
+    //
+    //int r = ioEcrireCSV("test.csv", p);
+    //
+    //printf("Résultat écriture CSV = %d\n", r);
+    //
+    //
+    //for (size_t i = 0; i < p.textList.size; i++)
+    //    free(p.textList.contenu[i].contenu);
+    //
+    //free(p.textList.contenu);
+    //
+    //return 0;*/
+>>>>>>> f275805 (ajout quelques modifs)
     
     testTFIDF();
   
@@ -164,10 +229,16 @@ void testChunker() {
 void testTFIDF() {
     printf("Test TF-IDF\n\n");
 
-    char text[] = "À la cuisine, le chat dort dans le salon";
+    char *text = ioOuvrirFichier("data/montecristo.txt", ioModeRead);
+    if (!text) {
+        printf("Erreur : impossible de lire le fichier texte\n");
+        return;
+    }
+
+    printf("Texte chargé (%zu caractères)\n", strlen(text));
 
     // Normalisation
-    char normalized[512];
+    char normalized[4096];
     tokenizerNormalizeText(normalized, text, strlen(text));
 
     // Tokenisation
@@ -192,7 +263,7 @@ void testTFIDF() {
             strcpy(filtered.words[filtered.count++], tokens.words[i]);
 
     // Chunking
-    int chunkSize = 2;
+    int chunkSize = 100;
     printf("Longueur des chunks: %d\n", chunkSize);
     int chunkCount = (filtered.count - chunkSize + 1 > 0) ? filtered.count - chunkSize + 1 : 0;
 

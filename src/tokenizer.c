@@ -2,33 +2,50 @@
 #include <string.h>
 #include <ctype.h>
 
-
-void tokenizerNormalizeText(char *dest, const char *src, size_t sz)
+void tokenizerNormalizeText(char *dest, const char *src, size_t len)
 {
-    size_t j = 0;
+    int di = 0;
 
-    for (size_t i = 0; i < sz; i++)
+    for (size_t i = 0; i < len; i++)
     {
         unsigned char c = src[i];
 
-        // remplacer ponctuation par espace
-        if (ispunct(c))
+        if (c >= 'A' && c <= 'Z')
         {
-            dest[j++] = ' ';
+            dest[di++] = c + 32;
         }
-        // convertir en minuscule
-        else if (isalpha(c))
+        else if ((c >= 'a' && c <= 'z') || c == ' ')
         {
-            dest[j++] = tolower(c);
+            dest[di++] = c;
         }
-        // garder espaces
-        else if (isspace(c))
+        // gestion des accents majuscules
+        else if ((unsigned char)src[i] == 0xC3)
         {
-            dest[j++] = ' ';
+            unsigned char next = src[i + 1];
+
+            // À Á Â Ä → à á â ä
+            if (next >= 0x80 && next <= 0x9E)
+            {
+                dest[di++] = src[i];
+                dest[di++] = next + 0x20;
+                i++;
+            }
+            // gestion des accents minuscules
+            else if (next >= 0xA0 && next <= 0xBF)
+            {
+                dest[di++] = src[i];
+                dest[di++] = next;
+                i++;
+            }
+        }
+        // gestion de la ponctuation
+        else
+        {
+            dest[di++] = ' ';
         }
     }
 
-    dest[j] = '\0';
+    dest[di] = '\0';
 }
 
 

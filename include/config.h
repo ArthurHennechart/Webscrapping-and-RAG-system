@@ -7,7 +7,7 @@
 #define MAX_VOCAB_SIZE 5000
 #define MAX_DOCS 100
 #define MAX_CHUNK_LEN 256
-#define MAX_CHUNKS 1024
+#define MAX_CHUNKS 2048
 
 
 #endif
