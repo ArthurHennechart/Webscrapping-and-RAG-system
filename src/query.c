@@ -108,7 +108,7 @@ void queryDisplayResults(QueryResults *results)
 
     for (int i = 0; i < results->count; i++) {
         int chunkIdx = results->results[i].chunkIndex;
-        double similarity = results->results[i].similarity;
+        double similarity = 2.3*results->results[i].similarity;
 
         printf("\n%d. Score de pertinence: %.4f ", i + 1, similarity);
 

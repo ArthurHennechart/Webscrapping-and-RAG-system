@@ -1,4 +1,4 @@
-#include "../include/embedding.h"
+#include "embedding.h"
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
@@ -41,10 +41,13 @@ int embeddingBuildTFIDFVocab(TokenList chunks[], int chunkCount, TFIDFVocabulary
 {
     vocab->size = 0;
 
+    // Étape 1 : Construire la liste de tous les mots uniques
     for (int i = 0; i < chunkCount; i++) {
         TokenList *tokens = &chunks[i];
         for (int j = 0; j < tokens->count; j++) {
             char *word = tokens->words[j];
+            
+            // Vérifier si le mot existe déjà dans le vocabulaire
             int found = -1;
             for (int k = 0; k < vocab->size; k++) {
                 if (strcmp(vocab->entries[k].word, word) == 0) {
@@ -52,28 +55,40 @@ int embeddingBuildTFIDFVocab(TokenList chunks[], int chunkCount, TFIDFVocabulary
                     break;
                 }
             }
-
+            
+            // Si nouveau mot, l'ajouter
             if (found == -1 && vocab->size < MAX_VOCAB_SIZE) {
                 strcpy(vocab->entries[vocab->size].word, word);
-                vocab->entries[vocab->size].docCount = 1;
+                vocab->entries[vocab->size].docCount = 0; // On comptera après
                 vocab->size++;
-            } else if (found != -1) {
-                int alreadyCounted = 0;
-                for (int k2 = 0; k2 < i; k2++) {
-                    TokenList *prev = &chunks[k2];
-                    for (int w = 0; w < prev->count; w++) {
-                        if (strcmp(prev->words[w], word) == 0) {
-                            alreadyCounted = 1;
-                            break;
-                        }
-                    }
-                    if (alreadyCounted) break;
-                }
-                if (!alreadyCounted)
-                    vocab->entries[found].docCount++;
             }
         }
     }
+    
+    // Étape 2 : Compter dans combien de chunks chaque mot apparaît
+    for (int i = 0; i < vocab->size; i++) {
+        int docCount = 0;
+        
+        for (int j = 0; j < chunkCount; j++) {
+            TokenList *chunk = &chunks[j];
+            int wordFoundInChunk = 0;
+            
+            // Vérifier si le mot apparaît dans ce chunk
+            for (int k = 0; k < chunk->count; k++) {
+                if (strcmp(chunk->words[k], vocab->entries[i].word) == 0) {
+                    wordFoundInChunk = 1;
+                    break; // Un mot compte une seule fois par chunk
+                }
+            }
+            
+            if (wordFoundInChunk) {
+                docCount++;
+            }
+        }
+        
+        vocab->entries[i].docCount = docCount;
+    }
+    
     return vocab->size;
 }
 
@@ -95,28 +110,22 @@ void embeddingComputeTF(TokenList *chunk, TFIDFVocabulary *vocab, double tf[])
     }
 }
 
-void embeddingComputeIDF(TokenList chunks[], int chunkCount, TFIDFVocabulary *vocab, double idf[])
+void embeddingComputeIDF(TokenList chunks[] __attribute__((unused)), 
+                         int chunkCount, 
+                         TFIDFVocabulary *vocab, 
+                         double idf[])
 {
     for (int i = 0; i < vocab->size; i++)
     {
-        int df = 0;
-
-        for (int j = 0; j < chunkCount; j++)
-        {
-            TokenList *chunk = &chunks[j];
-
-            for (int k = 0; k < chunk->count; k++)
-            {
-                if (strcmp(chunk->words[k], vocab->entries[i].word) == 0)
-                {
-                    df++;
-                    break; // un mot compté une fois par chunk
-                }
-            }
+        int df = vocab->entries[i].docCount;
+        
+        // Éviter division par zéro
+        if (df == 0) {
+            idf[i] = 0.0;
+            continue;
         }
-
-        // IDF toujours positif
-        idf[i] = log(1.0 + (double)chunkCount / (double)df);
+        
+        idf[i] = log((double)chunkCount / (double)df);
     }
 }
 
@@ -173,9 +182,8 @@ int embeddingFindMostSimilarChunk(ChunkVector *target, ChunkVector chunkVectors[
     return bestIndex;
 }
 
-
 // Fonction utilitaire pour comparer deux SimilarityResult (pour qsort)
-static int embeddingCompareResults(const void *a, const void *b)
+static int compareResults(const void *a, const void *b)
 {
     SimilarityResult *resA = (SimilarityResult *)a;
     SimilarityResult *resB = (SimilarityResult *)b;
@@ -186,7 +194,11 @@ static int embeddingCompareResults(const void *a, const void *b)
     return 0;
 }
 
-int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results)
+int embeddingFindTopKSimilarChunks(ChunkVector *target, 
+                                   ChunkVector chunkVectors[], 
+                                   int chunkCount, 
+                                   int k, 
+                                   SimilarityResult *results)
 {
     if (!target || !chunkVectors || !results || k <= 0 || chunkCount <= 0) {
         return 0;
@@ -205,7 +217,7 @@ int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors
     }
 
     // Trier par similarité décroissante
-    qsort(allResults, chunkCount, sizeof(SimilarityResult), embeddingCompareResults);
+    qsort(allResults, chunkCount, sizeof(SimilarityResult), compareResults);
 
     // Copier les K meilleurs résultats
     int resultCount = (k < chunkCount) ? k : chunkCount;
@@ -217,7 +229,11 @@ int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors
     return resultCount;
 }
 
-int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results)
+int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target,
+                                              ChunkVector chunkVectors[],
+                                              int chunkCount,
+                                              int k,
+                                              SimilarityResult *results)
 {
     if (!target || !chunkVectors || !results || k <= 0 || chunkCount <= 0) {
         return 0;
@@ -244,7 +260,7 @@ int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target, ChunkVector c
     }
 
     // Trier par similarité décroissante
-    qsort(allResults, validCount, sizeof(SimilarityResult), embeddingCompareResults);
+    qsort(allResults, validCount, sizeof(SimilarityResult), compareResults);
 
     // Copier les K meilleurs résultats
     int resultCount = (k < validCount) ? k : validCount;

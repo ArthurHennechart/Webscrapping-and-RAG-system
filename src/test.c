@@ -19,100 +19,48 @@ void testTFIDF();
 void testChunkingWithOverlap();
 void testTopKSimilarity();
 
-int main_test()
+int main(int argc, char **argv)
 {
-   
-    //char* t;
-    //t = ioOuvrirFichier("../https___www.telecom-physique.fr_formation_presentation-des-diplomes_.html", ioModeRead);
-    //
-    //Parser p;
-    //if (parserCreate(&p, t) != PARSER_SUCCESS)
-    //{
-    //    printf("oops\n");
-    //    return 0;
-    //}
-    //printf("total text len = %lu\n", p.textList.totalTextLen);
-    //ioEcrireParser("parsed.html", p);
-    //free(t);
-    //ioEcrireFicher("test.txt", "Ceci est un test d'ecriture dans un fichier.\nDeuxieme ligne.");
-    
-    //Parser p={0};
-    //p.textList.capacity = 3;
-    //p.textList.size = 2;
-    //p.textList.contenu = malloc(3 * sizeof(parserText));
-    //p.textList.contenu[0].contenu = "Premier texte.\n";
-    //p.textList.contenu[0].size = strlen("Premier texte.\n");
-    //p.textList.contenu[1].contenu = "Deuxieme texte."; 
-    //p.textList.contenu[1].size = strlen("Deuxieme texte.");
-    //p.textList.totalTextLen = p.textList.contenu[0].size + p.textList.contenu[1].size;
-    //parserCreate(&p, t); 
-    
-    //free(t);
-    //ioEcrireParser("parser_output.txt", p);
+    if (argc < 2)
+    {
+        printf("Usage : ./test <nom_du_test>\n\n");
+        printf("Tests disponibles :\n");
+        printf("  tokenize\n");
+        printf("  bow\n");
+        printf("  stopwords\n");
+        printf("  chunker\n");
+        printf("  tfidf\n");
+        printf("  overlap\n");
+        printf("  topk\n");
+        return 1;
+    }
 
+    if (strcmp(argv[1], "tokenize") == 0)
+        testTokenize();
+    else if (strcmp(argv[1], "bow") == 0)
+        testBoW();
+    else if (strcmp(argv[1], "stopwords") == 0)
+        testStopwords();
+    else if (strcmp(argv[1], "chunker") == 0)
+        testChunker();
+    else if (strcmp(argv[1], "overlap") == 0)
+        testChunkingWithOverlap();
+    else if (strcmp(argv[1], "topk") == 0)
+        testTopKSimilarity();
+    else
+    {
+        printf("Test inconnu : %s\n", argv[1]);
+        printf("Utilise l'un des tests disponibles. (tokenize, bow, stopwords, chunker, overlap, topk)\n");
+        return 1;
+    }
 
-   // Parser p;
-   // p.textList.size = 3;
-   // p.textList.totalTextLen = 0;
-
-   // p.textList.contenu = malloc(sizeof(ParserText) * p.textList.size);
-
-
-   // p.textList.contenu[0].contenu = strdup("Bonjour;");
-   // p.textList.contenu[0].size = strlen(p.textList.contenu[0].contenu);
-
-
-   // p.textList.contenu[1].contenu = strdup("Ceci est un test\navec retour ligne");
-   // p.textList.contenu[1].size = strlen(p.textList.contenu[1].contenu);
-
-
-   // p.textList.contenu[2].contenu = strdup("Dernière ligne");
-   // p.textList.contenu[2].size = strlen(p.textList.contenu[2].contenu);
-
-
-   // p.textList.totalTextLen =
-   //     p.textList.contenu[0].size +
-   //     p.textList.contenu[1].size +
-   //     p.textList.contenu[2].size;
-
-    //Parser p;
-    //if (parserCreate(&p, t) != PARSER_SUCCESS)
-    //{
-    //    printf("oops\n");
-    //    return 0;
-    //}
-    //printf("total text len = %lu\n", p.textList.totalTextLen);
-    //ioEcrireParser("parsed.html", p);
-    //free(t);
-    //
-    //int r = ioEcrireCSV("test.csv", p);
-    //
-    //printf("Résultat écriture CSV = %d\n", r);
-    //
-    //
-    //for (size_t i = 0; i < p.textList.size; i++)
-    //    free(p.textList.contenu[i].contenu);
-    //
-    //free(p.textList.contenu);
-    //
-    //return 0;*/
-    
-    //testTFIDF();
-  
-    //printf("test complet\n");
-    //parserFree(&p);
-    
-    //printf("=== Tests des nouvelles fonctionnalités ===\n\n");
-    
-    //testChunkingWithOverlap();
-    //printf("\n");
-    //testTopKSimilarity();
     return 0;
 }
 
 
+
 void testTokenize() {
-    printf("\nTest tokenize 1\n\n");
+    printf("\nTest tokenize \n\n");
 
     char text[] = "Le chat dort";
     char normalized[100];
@@ -124,7 +72,7 @@ void testTokenize() {
 }
 
 void testBoW() {
-    printf("\nTest tokenize 2\n\n");
+    printf("\nTest bow\n\n");
 
     Vocabulary vocab = {.size = 0};
     DocumentBoW doc;
@@ -148,7 +96,7 @@ void testStopwords() {
     tokenizerTokenize(normalized, &tokens);
 
     // Lecture fichier stopwords
-    char *fileContent = ioOuvrirFichier("../data/stopwords.txt", ioModeRead);
+    char *fileContent = ioOuvrirFichier("data/stopwords.txt", ioModeRead);
     if (!fileContent) {
         printf("Erreur : impossible de lire stopwords.txt\n");
         return;
@@ -325,8 +273,7 @@ void testTFIDF() {
 
 void testChunkingWithOverlap()
 {
-    printf("TEST 1: Chunking avec overlap\n");
-    printf("================================\n\n");
+    printf("test overlap\n");
     
     // Créer une liste de tokens de test
     TokenList tokens;
@@ -407,8 +354,7 @@ void testChunkingWithOverlap()
 
 void testTopKSimilarity()
 {
-    printf("TEST 2: Top-K résultats les plus similaires\n");
-    printf("============================================\n\n");
+    printf("test Top-K résultats les plus similaires\n");
     
     // Créer des chunks de test avec des mots différents
     int numChunks = 6;

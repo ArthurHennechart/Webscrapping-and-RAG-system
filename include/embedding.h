@@ -41,6 +41,12 @@ typedef struct {
     int length;                     // = vocab.size
 } ChunkVector;
 
+// Structure pour stocker un résultat avec son score
+typedef struct {
+    int chunkIndex;      // indice du chunk
+    double similarity;   // score de similarité
+} SimilarityResult;
+
 int embeddingBuildTFIDFVocab(TokenList chunks[], int chunkCount, TFIDFVocabulary *vocab);
 
 void embeddingComputeTF(TokenList *chunk, TFIDFVocabulary *vocab, double tf[]);
@@ -55,12 +61,7 @@ double embeddingCosineSimilarity(ChunkVector *vec1, ChunkVector *vec2);
 
 int embeddingFindMostSimilarChunk(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, double *similarity);
 
-typedef struct {
-    int chunkIndex;      // Indice du chunk dans le tableau original
-    double similarity;   // Score de similarité (cosinus)
-} SimilarityResult;
-
-
+// Fonctions Top-K
 int embeddingFindTopKSimilarChunks(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results);
 
 int embeddingFindTopKSimilarChunksExcludeSelf(ChunkVector *target, ChunkVector chunkVectors[], int chunkCount, int k, SimilarityResult *results);
