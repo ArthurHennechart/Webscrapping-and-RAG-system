@@ -45,6 +45,15 @@ make
 
 Génère l'exécutable `bin/rag_system`
 
+### Compilation des tests
+
+```bash
+make test OPT="nom_du_test"
+```
+
+Génère l'exécutable `bin/test` et exécute le test correspondant à OPT
+Les options pour OPT sont : tokenize, bow, stopwords, chunker, overlap, topk
+
 ### Nettoyage
 
 ```bash
