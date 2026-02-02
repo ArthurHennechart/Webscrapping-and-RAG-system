@@ -134,8 +134,13 @@ int parserParseBaliseOuvrante(Parser* p)
     p->data.currentBalise.isVoid = (parserBaliseIsVoid(p->data.currentBalise.nom) == true);
     p->data.currentBalise.isInline = (parserBaliseIsInline(p->data.currentBalise.nom) == true);
 
-    p->data.dans_script = strcmp(p->data.balisebuf, "script") == 0;
-
+    if (strcmp(p->data.balisebuf, "script") == 0)
+    {
+        p->data.dans_script = 1;
+        //free(p->data.currentBalise.nom);
+    }
+    //p->data.dans_script = strcmp(p->data.balisebuf, "script") == 0;
+    
     if (!p->data.currentBalise.isInline)
     {
        p->data.textbuf_idx = 0;
@@ -222,6 +227,7 @@ int parserParseBaliseFermante(Parser* p)
     bool cond = (p->data.contenu_lu && !tail->isInline);
     size_t textlen = (cond) ? strlen(p->data.textbuf) : 0;
     char* cnt = (cond) ? strdup(p->data.textbuf) : NULL;
+    //char* cnt = NULL;
     ParserText text = (ParserText){cnt, textlen};
     
     tail->contenu = text;
