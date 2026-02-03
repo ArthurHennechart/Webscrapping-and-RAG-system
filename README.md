@@ -54,6 +54,16 @@ make test OPT="nom_du_test"
 Génère l'exécutable `bin/test` et exécute le test correspondant à OPT
 Les options pour OPT sont : tokenize, bow, stopwords, chunker, overlap, topk
 
+
+### Compilation du simplificateur de fichiers HTML
+
+```bash
+make simplifier
+```
+
+Génère l'exécutable `bin/simplifier` qui est éxécuté avec la commande `./bin/simplifier (chemin vers fichier HTML)`
+
+
 ### Nettoyage
 
 ```bash
