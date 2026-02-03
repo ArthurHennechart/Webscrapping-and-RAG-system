@@ -23,5 +23,6 @@ int ioEcrireParser(const char *src, Parser p);
 
 int ioEcrireCSV(const char *src, Parser p);
 
+int ioEcrirePageSimplifiee(const char* src, Parser p);
 
 #endif

@@ -32,7 +32,21 @@ int main(int argc, char *argv[])
     // Gestion des arguments en ligne de commande
     if (argc > 1) {
         htmlFile = argv[1];
-    }
+        
+        size_t l = strlen(htmlFile);
+
+        if (l < 6)
+        {
+            fprintf(stderr, "'%s' n'est pas un fichier HTML valide.\n", htmlFile);
+            return 1;
+        }
+
+        if (strcmp(htmlFile + l - 5, ".html") != 0)
+        {
+            fprintf(stderr, "'%s' n'est pas un fichier HTML valide.\n", htmlFile);
+            return 1;
+        }
+    }   
     if (argc > 2) {
         stopwordsFile = argv[2];
     }

@@ -92,6 +92,75 @@ int ioEcrireParser(const char *src, Parser p)
     return r;
 }
 
+int ioEcrirePageSimplifiee(const char* src, Parser p)
+{
+    if (!p.textList.contenu)
+        return 0;
+
+    size_t sz = p.textList.totalTextLen;
+    size_t nb = p.baliseList.size;
+
+    size_t cap = sz + 1 + nb;
+    char *buffer = (char*)calloc(cap, sizeof(char));
+    if (!buffer)
+        return 0;
+
+    size_t cur_size = 0;
+
+    for (size_t i = 0; i < nb; i++) {
+        if (!p.baliseList.contenu[i].contenu.contenu) continue;
+
+
+        if (cur_size >= cap)
+        {
+            cap *= 2;
+            buffer = (char*)realloc(buffer, cap*sizeof(char*));
+        }
+        
+        int l = strlen(p.baliseList.contenu[i].nom);
+
+        strcat(buffer, "<");
+        strcat(buffer, p.baliseList.contenu[i].nom);
+        strcat(buffer, ">");
+        cur_size = cur_size + 2 + l;
+
+        char* cont = p.baliseList.contenu[i].contenu.contenu;
+        size_t tsz = p.baliseList.contenu[i].contenu.size;
+
+        if (cur_size + tsz >= cap)
+        {
+            cap *= 2;
+            buffer = (char*)realloc(buffer, cap*sizeof(char*));
+        }
+
+        //printf("%s\n", cont);
+
+        memcpy(buffer + cur_size, cont, tsz);
+        cur_size += tsz;
+
+        if (buffer[cur_size - 1] != '\n') {
+            buffer[cur_size] = '\n';
+            cur_size++;
+        }
+        
+        if (cur_size >= cap)
+        {
+            cap *= 2;
+            buffer = (char*)realloc(buffer, cap*sizeof(char*));
+        }
+
+        strcat(buffer, "</");
+        strcat(buffer, p.baliseList.contenu[i].nom);
+        strcat(buffer,">\n");
+        cur_size = cur_size + 4 + l;
+    }
+    buffer[cur_size] = '\0';
+
+    int r = ioEcrireFichier(src, buffer);
+    free(buffer);
+    return r;
+}
+
 int ioEcrireCSV(const char *src, Parser p)
 {
     if (!src || !p.textList.contenu)
